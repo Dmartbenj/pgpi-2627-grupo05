@@ -1,0 +1,31 @@
+= Acta de Reunión: Cierre de la Fase 1 y arranque de la Fase 2
+:revdate: 2026-12-09
+:icons: font
+
+* **Fecha y Hora:** 09/12/2026 - 19:45
+* **Tipo de Reunión:** Interna de equipo 
+* **Asistentes:** Kevin Manuel Rosello Mateo (Jefe de Proyecto), Mauricio Alexander Polanco Espino (Patrocinador), David Martínez Benjumea (Director Funcional / Cliente)
+
+== Orden del Día
+. Revisión del Mandato.
+. Repaso de los roles del equipo.
+. Estado de los entregables y plazos.
+. Inicio de la Fase 2.
+
+== Acuerdos y Decisiones Tomadas
+* Damos por bueno el Mandato. Kevin se encarga de corregir los detalles que vimos en la revisión: el autor, el nombre del Jefe de Proyecto, la fecha de aprobación, el cálculo de horas (somos 3, así que pasa a 3 × 80 h, con el mismo total de 240 h y 3.600 €) y algunas erratas.
+* Kevin también completará el README con nuestros datos. Mauricio asume además el rol de Equipo Técnico, para que entre los tres cubramos los cinco roles del ciclo de vida.
+* Con el Mandato aprobado cerramos la Fase 1 y empezamos la Fase 2.
+* David tiene lista la RFP, redactada a partir de los objetivos del Mandato. La subirá en un Pull Request y Kevin se encargará de revisarla.
+
+== Plan de Acción (Tareas Asignadas)
+[cols="3,2,2", options="header"]
+|===
+| Acción | Responsable | Fecha Límite
+| Corregir el Mandato y completar el README | Kevin Manuel Rosello Mateo | 10/12/2026
+| Revisar y aprobar las correcciones del Mandato | Mauricio Alexander Polanco Espino | 10/12/2026
+| Revisar la RFP (02) | Kevin Manuel Rosello Mateo | 10/12/2026
+| Redactar la Propuesta (03) | David Martínez Benjumea | 11/12/2026
+| Revisar la Propuesta (03) | Mauricio Alexander Polanco Espino | 11/12/2026
+| Hacer la Planificación Detallada (04) y montar el proyecto en OpenProject | Kevin Manuel Rosello Mateo | 11/12/2026
+|===
