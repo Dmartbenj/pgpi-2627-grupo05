@@ -1,5 +1,5 @@
 = Mandato del Proyecto: Asistente Personal Inteligente para Automatización de Agenda y Tareas (APIA)
-:author: Jorge Martinez
+:author: Mauricio Alexander Polanco Espino
 :revnumber: 1.0
 :revdate: {docdate}
 :toc:
@@ -12,13 +12,13 @@
 | **Nombre del Proyecto** | Asistente Personal Inteligente para la Automatización de Gestión de Agenda y Tareas (APIA)
 | **Espónsor / Patrocinador** | Promotor individual 
 | **Cliente / Área Promotora** | Usuario final individual - Productividad personal 
-| **Fecha de Aprobación** | 30/10/2026
+| **Fecha de Aprobación** | 08/12/2026
 |===
 
 == Información de Contexto (Background)
-La organización personal diaria es sumamente importante para cumplir con todas las tareas y eventos que una persona deba realizar.La universidad y el entorno profesional exigen tener una coordinación con compromisos académicos y la vida personal de cada persona. Actualmente esta gestión se puede realizar de forma manual y fragementada a través de aplicaciones independientes como Google Calendar y Google Tasks, complementando con notas sueltas en mensajería instantánea. 
+La organización personal diaria es sumamente importante para cumplir con todas las tareas y eventos que una persona deba realizar. La universidad y el entorno profesional exigen tener una coordinación con compromisos académicos y la vida personal de cada persona. Actualmente esta gestión se puede realizar de forma manual y fragmentada a través de aplicaciones independientes como Google Calendar y Google Tasks, complementando con notas sueltas en mensajería instantánea. 
 
-Este forma de organización presenta tres deficiencias principales:
+Esta forma de organización presenta tres deficiencias principales:
 
 * **Fricción operativa y pérdida de tiempo:** Registrar un evento o tarea requiere abrir la aplicación correspondiente, navegar por menús, seleccionar el calendario y la hora. Cuando surge un aviso rápido en clase o en un momento en el que no disponemos de tiempo para realizarlo, provoca que al final no completemos dicho registro.
 * **Dispersión de la información y riesgo de olvidos:** Al existir diferentes calendarios y listas de tareas separadas, se puede dar un solapamiento en la planificación semanal y por lo tanto un incumplimiento de plazos.
@@ -48,7 +48,7 @@ El proyecto se alinea con la mejora de la productividad personal, reducción de 
 
 | **Costes de personal (Gestión, Desarrollo y QA)**
 | 3.600,00 €
-| Estimación de 240 horas totales de esfuerzo del equipo (4 integrantes × 60 h/integrante a lo largo del ciclo de vida) valoradas a una tarifa académica/junior de referencia de 15,00 €/h.
+| Estimación de 240 horas totales de esfuerzo del equipo (3 integrantes × 80 h/integrante a lo largo del ciclo de vida) valoradas a una tarifa académica/junior de referencia de 15,00 €/h.
 
 | **Infraestructura y equipamiento (Fase de proyecto)**
 | 120,00 €
@@ -77,7 +77,7 @@ Adicionalmente, se estiman unos **costes recurrentes de operación y mantenimien
 *** **Coste Total (Ejecución + Operación Año 1):** `4.119,50 € + 375,00 € = 4.494,50 €`
 *** **Beneficio Neto (Año 1):** `87,50 € - 4.494,50 € = -4.407,00 €`
 *** **ROI preliminar (Año 1):** `((87,50 - 4.494,50) / 4.494,50) × 100 = -98,05 %`
-*** **Periodo de recuperación (Payback):** No aplicable dentro de un horizonte razonable en términos estrictamente monetarios, dado que los costes recurrentes anuales de mantenimiento estimado (375,00 €) superan el ahorro monetario directo del único usuario (87,50 €)..
+*** **Periodo de recuperación (Payback):** No aplicable dentro de un horizonte razonable en términos estrictamente monetarios, dado que los costes recurrentes anuales de mantenimiento estimado (375,00 €) superan el ahorro monetario directo del único usuario (87,50 €).
 * **Justificación de la viabilidad del proyecto:**
   El resultado financiero negativo es coherente con la naturaleza estrictamente monousuario del sistema: el desarrollo a medida de una solución de ingeniería de software no se amortiza únicamente mediante el ahorro de tiempo de una sola persona. Aunque el proyecto no presenta rentabilidad económica directa bajo las hipótesis consideradas, se justifica su ejecución por su valor académico, su viabilidad técnica, su reducido desembolso efectivo y los beneficios cualitativos asociados a la productividad personal.
 
@@ -138,7 +138,7 @@ Para la selección de la estrategia adecuada, se evaluaron cuatro alternativas u
 |===
 
 *Justificación de la selección:* La alternativa seleccionada fue la Alternativa 4.
-Las soluciones comerciales (Alternativa 2) implican cuotas mensuales recurrentes y se le concede permiso permantentes a calendarios personales a plataformas de terceros. Las herramientas de bajo código (Alternativa 3) presentan limitaciones en la gestión de reintentos ante fallos, prevención de duplicados y control fino sobre credenciales, además de generar costes por volumen de operaciones. El desarrollo propio permite desplegar los componentes de procesamiento en infraestructura privada del usuario, evita suscripciones.
+Las soluciones comerciales (Alternativa 2) implican cuotas mensuales recurrentes y se conceden permisos permanentes a calendarios personales a plataformas de terceros. Las herramientas de bajo código (Alternativa 3) presentan limitaciones en la gestión de reintentos ante fallos, prevención de duplicados y control fino sobre credenciales, además de generar costes por volumen de operaciones. El desarrollo propio permite desplegar los componentes de procesamiento en infraestructura privada del usuario, evita suscripciones.
 
 == Objetivos del Cliente (Negocio)
 Los objetivos de productividad personal que motivan la aprobación del proyecto se definen bajo criterios SMART (Específicos, Medibles, Alcanzables, Relevantes y Temporalmente definidos):
@@ -213,4 +213,4 @@ Para satisfacer los objetivos del cliente, el equipo deberá entregar los siguie
 
 * **Duración estimada:** **12 semanas** (aproximadamente 3 meses) desde la aprobación formal del Mandato hasta el cierre y entrega de la documentación final del curso 2026-2027.
 
-* **Jefe de Proyecto designado:** Carlos Martínez
+* **Jefe de Proyecto designado:** Kevin Manuel Rosello Mateo
