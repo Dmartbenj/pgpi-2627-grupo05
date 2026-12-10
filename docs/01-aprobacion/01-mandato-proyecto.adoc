@@ -1,5 +1,5 @@
-= Mandato del Proyecto: [Nombre del Proyecto]
-:author: [Nombre del Patrocinador / Alta Dirección]
+= Mandato del Proyecto: Asistente Personal Inteligente para Automatización de Agenda y Tareas (APIA)
+:author: Jorge Martinez
 :revnumber: 1.0
 :revdate: {docdate}
 :toc:
@@ -8,42 +8,209 @@
 
 [cols="1,3"]
 |===
-| **Código de Proyecto** | PRJ-2026-XX
-| **Nombre del Proyecto** | [Nombre descriptivo]
-| **Espónsor / Patrocinador** | [Nombre y cargo directivo]
-| **Cliente / Área Promotora** | [Departamento interno u organización externa]
-| **Fecha de Aprobación** | [DD/MM/AAAA]
+| **Código de Proyecto** | PRJ-2026-05
+| **Nombre del Proyecto** | Asistente Personal Inteligente para la Automatización de Gestión de Agenda y Tareas (APIA)
+| **Espónsor / Patrocinador** | Promotor individual 
+| **Cliente / Área Promotora** | Usuario final individual - Productividad personal 
+| **Fecha de Aprobación** | 30/10/2026
 |===
 
 == Información de Contexto (Background)
-[Describir la situación actual de la organización, el diagnóstico del problema u oportunidad de negocio identificada y por qué la situación actual es insostenible o mejorable.]
+La organización personal diaria es sumamente importante para cumplir con todas las tareas y eventos que una persona deba realizar.La universidad y el entorno profesional exigen tener una coordinación con compromisos académicos y la vida personal de cada persona. Actualmente esta gestión se puede realizar de forma manual y fragementada a través de aplicaciones independientes como Google Calendar y Google Tasks, complementando con notas sueltas en mensajería instantánea. 
+
+Este forma de organización presenta tres deficiencias principales:
+
+* **Fricción operativa y pérdida de tiempo:** Registrar un evento o tarea requiere abrir la aplicación correspondiente, navegar por menús, seleccionar el calendario y la hora. Cuando surge un aviso rápido en clase o en un momento en el que no disponemos de tiempo para realizarlo, provoca que al final no completemos dicho registro.
+* **Dispersión de la información y riesgo de olvidos:** Al existir diferentes calendarios y listas de tareas separadas, se puede dar un solapamiento en la planificación semanal y por lo tanto un incumplimiento de plazos.
+* **Ausencia de un canal conversacional inmediato:** El usuario emplea aplicaciones de mensajería instantánea de forma continua, pero carece de una interfaz privada capaz de interpretar instrucciones en lenguaje natural y convertirlas directamente en registros estructurados.
 
 == Justificación y Análisis de Viabilidad Previo
 === Alineamiento Estratégico y Valor de Negocio
-* **Ejes estratégicos afectados:** [Ej. Mejora de eficiencia operacional, reducción de costes, incremento de ingresos, cumplimiento normativo.]
-* **Evaluación Coste-Beneficio / ROI preliminar:** [Justificar mediante comparación económica inversión vs. costes recurrentes o periodo de retorno de la inversión (Payback).]
+El proyecto se alinea con la mejora de la productividad personal, reducción de errores administrativos y control de acceso sobre el entorno de ejecución.
+
+* **Ejes estratégicos afectados:**
+. *Eficiencia en la gestión personal:* Reducción del tiempo dedicado a tareas repetitivas de registro
+. *Consolidación de la información:* Unificación de múltiples calendarios y listas de tareas de una misma cuenta personal en un flujo único de entrada y consulta.
+. *Privacidad y aislamiento del entorno:* Ejecución de la lógica de negocio y la base de datos en infraestructura privada sin exposición pública a Internet, minimizando la superficie de ataque.
+
+* **Evaluación Coste-Beneficio / ROI preliminar:** Principalmente se distinguen el desembolso económico real requerido para operar el sistema y el coste profesional estimado para ejecutar el proyecto:
+** *Desembolso real incurrido y operativo:* El prototipo previo ha supuesto un gasto directo aproximado de **15,00 €** en consumo puntual de APIs de modelos de lenguaje, ejecutándose sobre hardware doméstico ya disponible y servicios en capa gratuita
+** *Coste profesional estimado de ejecución formal:* Representa la valoración académica del esfuerzo necesario para analizar, desarrollar, validar, desplegar y documentar el proyecto completo bajo estándares profesionales.
+
+[NOTE]
+====
+**Nota metodológica:** Las cifras de esfuerzo, tarifas horarias y valoración económica del tiempo ahorrado constituyen **estimaciones académicas** 
+====
+
+[cols="3,1,3", options="header"]
+|===
+| Concepto de Coste (Ejecución del Proyecto) | Importe Estimado | Justificación y Criterio de Cálculo
+
+| **Costes de personal (Gestión, Desarrollo y QA)**
+| 3.600,00 €
+| Estimación de 240 horas totales de esfuerzo del equipo (4 integrantes × 60 h/integrante a lo largo del ciclo de vida) valoradas a una tarifa académica/junior de referencia de 15,00 €/h.
+
+| **Infraestructura y equipamiento (Fase de proyecto)**
+| 120,00 €
+| Amortización proporcional del servidor privado local y consumo eléctrico estimado durante los 3 meses de ejecución del proyecto.
+
+| **Servicios externos (Consumo API IA en pruebas)**
+| 25,00 €
+| Consumo estimado de tokens en la API de procesamiento de lenguaje natural durante el desarrollo y la batería de pruebas funcionales.
+
+| **Reserva de contingencia económica (10%)**
+| 374,50 €
+| Margen calculado sobre los costes base del proyecto (3.745,00 €) para absorber desviaciones imprevistas de alcance o consumo técnico.
+
+| **PRESUPUESTO TOTAL DE EJECUCIÓN DEL PROYECTO**
+| **4.119,50 €**
+| **Coste total estimado desde la aprobación del Mandato hasta el cierre y entrega formal.**
+|===
+
+Adicionalmente, se estiman unos **costes recurrentes de operación y mantenimiento (Año 1 tras el cierre)** de **375,00 €/año** (correspondientes a 20 horas anuales de soporte y actualizaciones valoradas a 15,00 €/h = 300,00 €, más 40,00 € de consumo eléctrico/amortización anual y 35,00 € de consumo de API IA en uso personal diario).
+
+* **Estimación de beneficios económicos para un único usuario:**
+** *Hipótesis de uso individual:* El sistema está diseñado exclusivamente para **1 usuario final**. Se estima una media de **15 operaciones semanales** de registro de eventos o tareas durante **40 semanas** lectivas al año (600 operaciones/año).
+** *Ahorro de tiempo estimado:* Frente a un tiempo de registro manual estimado en **50 segundos** por operación, el asistente permite completar el registro en aproximadamente **15 segundos**, generando un ahorro neto de **35 segundos por operación** (8,75 minutos semanales, equivalentes a 0,1458 horas/semana).
+* **Cálculo del beneficio económico anual:** `Ahorro anual = 1 usuario × 40 semanas × (8,75 / 60) horas = 5,83 horas/año`. Valorando el tiempo recuperado a una tarifa de referencia de **15,00 €/hora**, el beneficio económico directo anual asciende a **87,50 €/año** (7,29 €/mes).
+** **Indicadores financieros preliminares (horizonte a 1 año):**
+*** **Coste Total (Ejecución + Operación Año 1):** `4.119,50 € + 375,00 € = 4.494,50 €`
+*** **Beneficio Neto (Año 1):** `87,50 € - 4.494,50 € = -4.407,00 €`
+*** **ROI preliminar (Año 1):** `((87,50 - 4.494,50) / 4.494,50) × 100 = -98,05 %`
+*** **Periodo de recuperación (Payback):** No aplicable dentro de un horizonte razonable en términos estrictamente monetarios, dado que los costes recurrentes anuales de mantenimiento estimado (375,00 €) superan el ahorro monetario directo del único usuario (87,50 €)..
+* **Justificación de la viabilidad del proyecto:**
+  El resultado financiero negativo es coherente con la naturaleza estrictamente monousuario del sistema: el desarrollo a medida de una solución de ingeniería de software no se amortiza únicamente mediante el ahorro de tiempo de una sola persona. Aunque el proyecto no presenta rentabilidad económica directa bajo las hipótesis consideradas, se justifica su ejecución por su valor académico, su viabilidad técnica, su reducido desembolso efectivo y los beneficios cualitativos asociados a la productividad personal.
+
 
 === Alternativas Evaluadas (Screening / Scoring)
-[Explicar brevemente qué alternativas se descartaron (ej. solución manual vs. desarrollo a medida vs. adquisición de paquete) y los criterios de negocio y gestión que motivaron la aprobación.]
+Para la selección de la estrategia adecuada, se evaluaron cuatro alternativas usando una matriz multicriterio ponderada, puntuando cada opción de 1 (muy desfavorable) a 5 (muy favorable):
+
+1. **Alternativa 1 — Mantener la gestión manual actual:** Continuar utilizando las aplicaciones estándar.
+2. **Alternativa 2 — Adquisición de solución comercial SaaS (p. ej., Motion, Reclaim.ai):** Contratar una suscripción individual a un asistente de agenda.
+3. **Alternativa 3 — Automatización mediante herramientas de bajo código (p. ej., Zapier, Make):** Construir flujos conectando Telegram, un modelo de lenguaje y Google mediante plataformas visuales de terceros.
+4. **Alternativa 4 — Desarrollo a medida de asistente personal privado (Propuesta seleccionada):** Desarrollar un sistema propio en Python con bot de Telegram, procesamiento mediante IA y panel web privado desplegado en infraestructura local aislada.
+
+[cols="3,1,1,1,1,1", options="header"]
+|===
+| Criterio de Evaluación | Peso | Alt. 1: Manual | Alt. 2: SaaS Comercial | Alt. 3: Bajo Código | Alt. 4: Desarrollo Propio
+
+| **Control del entorno y minimización de exposición**
+| 30%
+| 4 (1,20)
+| 1 (0,30)
+| 2 (0,60)
+| **5 (1,50)**
+
+| **Adaptación exacta al flujo personal y multicalendario**
+| 25%
+| 2 (0,50)
+| 3 (0,75)
+| 3 (0,75)
+| **5 (1,25)**
+
+| **Experiencia de usuario e inmediatez en mensajería**
+| 20%
+| 1 (0,20)
+| 3 (0,60)
+| 4 (0,80)
+| **5 (1,00)**
+
+| **Desembolso económico recurrente** (licencias y suscripciones)
+| 15%
+| 5 (0,75)
+| 1 (0,15)
+| 2 (0,30)
+| **4 (0,60)**
+
+| **Simplicidad de implantación y mantenimiento técnico**
+| 10%
+| 5 (0,50)
+| 5 (0,50)
+| 3 (0,30)
+| **2 (0,20)**
+
+| **PUNTUACIÓN TOTAL PONDERADA**
+| **100%**
+| **3,15**
+| **2,30**
+| **2,75**
+| **4,55**
+|===
+
+*Justificación de la selección:* La alternativa seleccionada fue la Alternativa 4.
+Las soluciones comerciales (Alternativa 2) implican cuotas mensuales recurrentes y se le concede permiso permantentes a calendarios personales a plataformas de terceros. Las herramientas de bajo código (Alternativa 3) presentan limitaciones en la gestión de reintentos ante fallos, prevención de duplicados y control fino sobre credenciales, además de generar costes por volumen de operaciones. El desarrollo propio permite desplegar los componentes de procesamiento en infraestructura privada del usuario, evita suscripciones.
 
 == Objetivos del Cliente (Negocio)
-[Problemas de negocio que se desean resolver con el proyecto:]
+Los objetivos de productividad personal que motivan la aprobación del proyecto se definen bajo criterios SMART (Específicos, Medibles, Alcanzables, Relevantes y Temporalmente definidos):
 
-* **OBJ-NEG-01:** [Ej. Reducir en un 60% el tiempo dedicado a la gestión manual de incidencias.]
-* **OBJ-NEG-02:** [Ej. Centralizar la toma de decisiones de riesgo antes del Q3.]
+* **OBJ-NEG-01: (Agilización del registro de compromisos)** Reducir en al menos un **60%** el tiempo medio necesario para registrar un evento o una tarea respecto al procedimiento manual tradicional. Se logra un registro de tiempo inferior a 15 segundos.
+** *Valor de partida (estimado, pendiente de medición base):* 50 segundos de media por registro manual (apertura de aplicación, selección de calendario, introducción de datos y guardado).
+** *Criterio de verificación:* Medición cronometrada realizada por el usuario sobre un conjunto de 20 operaciones representativas durante las pruebas de aceptación.
+
+* **OBJ-NEG-02:(Unificación de la consulta de agenda y tareas)** Centralizar en una sola vista los eventos con permisos de escritura y las listas de tareas pendientes de la cuenta personal de Google del usuario.
+** *Valor de partida (situación actual observada):* Consulta dispersa en al menos 2 aplicaciones independientes (Google Calendar y Google Tasks) y múltiples vistas de calendario.
+** *Criterio de verificación:* Revisión funcional del panel web privado y del comando de consulta en Telegram comprobando la visualización íntegra de todos los calendarios activos y listas configuradas.
+
+* **OBJ-NEG-03 (Fiabilidad e integridad de las operaciones):** Alcanzar una tasa de acierto superior al **90%** en la interpretación y creación correcta de eventos y tareas a partir de peticiones habituales en español
+** *Valor de partida (situación del prototipo):* Funcionalidad operativa básica
+** *Criterio de verificación:* Ejecución de una batería controlada de al menos 40 frases de prueba en lenguaje natural (incluyendo simulación de errores transitorios) y verificación de ausencia de duplicados en Google Calendar y Google Tasks.
+
+
+* **OBJ-NEG-04 (Aislamiento y control de acceso al entorno privado):** Garantizar que el acceso al bot conversacional y al panel web privado quede restringido exclusivamente al usuario autorizado, sin exponer puertos de administración o consulta hacia la Internet.
+** *Valor de partida (requisito de partida):* Entorno de despliegue residencial detrás de NAT sin IP pública expuesta.
+** *Criterio de verificación:* Verificación de configuración de red (ausencia de puertos abiertos hacia el exterior) y pruebas de intento de acceso desde cuentas de Telegram o dispositivos externos a la red privada del usuario.
+
 
 == Objetivos del Proyecto (Contenidos y Resultados)
-[Entregables tangibles y resultados del trabajo esperados:]
 
-* **OBJ-PRJ-01:** [Ej. Implantar e integrar una plataforma web/software de gestión automatizada.]
-* **OBJ-PRJ-02:** [Ej. Migrar los datos históricos y formar al personal operativo.]
+Para satisfacer los objetivos del cliente, el equipo deberá entregar los siguientes resultados tangibles:
+
+* **OBJ-PRJ-01 (Asistente conversacional en Telegram):** Formalizar, completar y validar el bot de Telegram capaz de recibir mensajes de texto en lenguaje natural, gestionar colas de procesamiento asíncrono y devolver confirmaciones claras con enlaces directos a los recursos creados *(vinculado a OBJ-NEG-01 y OBJ-NEG-03)*.
+
+* **OBJ-PRJ-02 (Módulo de interpretación en lenguaje natural):** Consolidar el componente de procesamiento mediante inteligencia artificial con validación estricta de datos y resolución temporal relativa capaz de identificar intenciones (`crear_evento`, `crear_tarea`, `listar`, `no_entendido`) y extraer sus parámetros *(vinculado a OBJ-NEG-01 y OBJ-NEG-03)*.
+
+* **OBJ-PRJ-03 (Integración resiliente con Google Workspace):** Disponer de un conector autenticado mediante OAuth 2.0 con Google Calendar y Google Tasks que soporte selección de múltiples calendarios personales, gestión de reintentos ante fallos temporales y prevención de duplicados *(vinculado a OBJ-NEG-02 y OBJ-NEG-03)*.
+
+* **OBJ-PRJ-04 (Panel web privado de consulta):** Desarrollar, integrar y desplegar una interfaz web ligera de solo lectura que muestre de forma centralizada los eventos de los próximos 7 días.
+
+* **OBJ-PRJ-05 (Endurecimiento del entorno y controles de seguridad):** Configurar el despliegue contenedorizado aplicando principio de mínimo privilegio, separación de credenciales entre servicios y listas blancas de acceso *(vinculado a OBJ-NEG-04)*.
+
+* **OBJ-PRJ-06 (Plan de pruebas y validación):** Elaborar y ejecutar una batería de pruebas funcionales, de tolerancia a fallos y de control de acceso que verifique el cumplimiento de los criterios de aceptación antes del cierre *(vinculado a OBJ-NEG-01, OBJ-NEG-02, OBJ-NEG-03 y OBJ-NEG-04)*.
+
+* **OBJ-PRJ-07 (Despliegue operativo y documentación del proyecto):** Realizar la puesta en producción estable en el servidor privado y entregar la documentación de arquitectura, manual de despliegue/operación, guía de usuario y entregables de gestión del ciclo de vida *(vinculado a todos los OBJ-NEG)*.
 
 == Alcance Preliminar, Limitaciones y Asunciones
-* **Incluido en el alcance (QUÉ):** [Grandes bloques funcionales o subproyectos.]
-* **Excluido del alcance:** [Lo que explícitamente NO se hará en este proyecto.]
-* **Restricciones y asunciones:** [Normativas, disponibilidad de personal del cliente, compatibilidad con sistemas heredados, etc.]
+* **Incluido en el alcance (QUÉ):**
++
+. Recepción y procesamiento de mensajes de texto en español mediante bot de Telegram restringido al identificador del usuario autorizado.
+. Interpretación mediante inteligencia artificial para crear eventos (con hora o de día completo), crear tareas y consultar los compromisos del día
+. Persistencia local en base de datos ligera (SQLite) para trazabilidad de estados, gestión de reintentos y prevención de operaciones duplicadas.
+. Panel web privado de solo lectura accesible únicamente mediante red privada virtual (Tailscale) para consultar eventos próximos 
+. Contenedorización, endurecimiento básico de seguridad, pruebas funcionales y documentación técnica, de usuario y de gestión.
+
+* **Excluido del alcance:**
++
+. Soporte multiusuario o gestión simultánea de múltiples cuentas independientes de Google.
+. Procesamiento de audio o archivos multimedia.
+. Edición, reprogramación o eliminación de eventos y tareas existentes desde el bot de Telegram.
+. Desarrollo de aplicaciones móviles nativas (iOS/Android) o despliegue en servidores cloud públicos con dominio abierto a Internet.
+
+* **Restricciones y asunciones:**
++
+. *Restricción económica y temporal:* El proyecto debe ejecutarse dentro del presupuesto máximo autorizado de ejecución y ajustarse al calendario académico del curso 2026-2027. En la fase de planificación detallada se aplicará un **factor máximo de productividad del 85%** (15% de margen temporal para imponderables).
+. *Dependencia de servicios externos:* Aunque el servidor de aplicación y la base de datos local son privados, el sistema depende funcionalmente de las APIs externas de Telegram, OpenAI y Google Workspace.
+. *Restricción de infraestructura:* El servidor privado opera detrás de NAT sin puertos abiertos al exterior, dependiendo de la red privada virtual Tailscale para el acceso administrativo y la consulta del panel web.
+. *Limitaciones de seguridad asumidas:* El token OAuth se almacena localmente con permisos restringidos de sistema de archivos y es compartido en modo lectura por el servicio web; las copias de seguridad de la base de datos local se realizan de forma manual.
 
 == Presupuesto Aproximado y Plazo Estimado
-* **Presupuesto máximo autorizado:** [X.XXX € (desglosado preliminarmente en licencias/HW, desarrollo/integración y contingencias).]
-* **Duración estimada:** [X meses / Fecha objetivo de puesta en marcha.]
-* **Jefe de Proyecto designado:** [Nombre del Gerente de Proyecto asignado por la Alta Dirección.]
+
+* **Presupuesto máximo autorizado (Ejecución del proyecto):** **4.119,50 €**, desglosado preliminarmente en:
+** *Personal (Gestión, Análisis, Desarrollo y Pruebas):* 3.600,00 € (87,39%)
+** *Infraestructura y Equipamiento (Fase de proyecto):* 120,00 € (2,91%)
+** *Servicios Externos (Consumo API IA en desarrollo y pruebas):* 25,00 € (0,61%)
+** *Reserva de Contingencia Económica (10% sobre costes base):* 374,50 € (9,09%)
+** *(Nota: Los costes recurrentes de operación y mantenimiento posteriores al cierre se estiman en 375,00 €/año adicionales, fuera del presupuesto de ejecución del proyecto).*
+
+* **Duración estimada:** **12 semanas** (aproximadamente 3 meses) desde la aprobación formal del Mandato hasta el cierre y entrega de la documentación final del curso 2026-2027.
+
+* **Jefe de Proyecto designado:** Carlos Martínez
