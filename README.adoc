@@ -1,24 +1,28 @@
-= Proyecto PGPI: [Nombre del Proyecto]
+= Proyecto PGPI: Asistente Personal Inteligente para la Automatización de Gestión de Agenda y Tareas (APIA)
 :toc: left
 :toclevels: 2
 :icons: font
 
 == Información del Grupo
 * **Asignatura:** Planificación y Gestión de Proyectos Informáticos (Curso 2026-2027)
-* **Grupo:** Grupo XX
-* **Fecha límite de propuesta de título:** 30 de octubre de 2026
+* **Grupo:** Grupo 05
+* **Fecha límite de propuesta de título:** 2 de noviembre de 2026
 
 [cols="2,2,3", options="header"]
 |===
 | Nombre y Apellidos | Usuario GitHub | Roles principales desempeñados
-| Estudiante 1 | @usuario1 | Jefe de Proyecto / Arquitecto
-| Estudiante 2 | @usuario2 | Patrocinador / Analista Funcional
-| Estudiante 3 | @usuario3 | Director Funcional (Cliente) / QA
-| Estudiante 4 | @usuario4 | Responsable de Riesgos / Desarrollo
+| Kevin Manuel Rosello Mateo | @MRB1990kevinrosello | Jefe de Proyecto / Arquitecto
+| Mauricio Alexander Polanco Espino | @mauricioalexanderpoles-dot | Patrocinador / Equipo Técnico
+| David Martínez Benjumea | @Dmartbenj | Director Funcional (Cliente) / QA
 |===
 
 == Resumen del Proyecto
-[Breve descripción en 4-5 líneas del problema de negocio u oportunidad que resuelve el sistema informático.]
+
+Apuntar un evento o una tarea suele exigir abrir Google Calendar o Google Tasks, buscar el día y rellenar varios campos, así que muchos avisos rápidos (los que surgen en clase o de camino) acaban sin registrarse o se quedan en notas sueltas que luego se olvidan.
+
+APIA resuelve esto con un bot privado de Telegram, donde el usuario escribe en lenguaje natural, por ejemplo «mañana a las 10 tengo revisión del proyecto», y el asistente lo interpreta con IA y lo crea directamente como evento en Google Calendar o como tarea en Google Tasks. También permite consultar qué hay programado para un día concreto.
+
+El sistema está desarrollado a medida en Python, solo responde a usuarios autorizados y se ejecuta en contenedores Docker sobre un servidor privado, sin exponer ningún puerto a Internet.
 
 == Normas de Trabajo y Flujo en GitHub
 * **Composición y Temática:** Grupos de 3 a 4 estudiantes sobre un proyecto de naturaleza informática o TIC (interno o contratado a proveedor externo).
