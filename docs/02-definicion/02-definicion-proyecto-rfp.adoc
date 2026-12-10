@@ -10,14 +10,14 @@
 |===
 | **Código de Proyecto** | PRJ-2026-05
 | **Nombre del Proyecto** | Asistente Personal Inteligente para la Automatización de Gestión de Agenda y Tareas (APIA)
-| **Documento de Referencia** | Mandato del Proyecto (`01-mandato-proyecto.adoc`, v1.0, aprobado el 30/10/2026)
-| **Presupuesto Máximo Autorizado** | 4.119,50 € (IVA/contingencia incluidos según Mandato)
-| **Plazo Máximo de Ejecución** | 12 semanas (del 30/10/2026 al 22/01/2027)
+| **Documento de Referencia** | Mandato del Proyecto (`01-mandato-proyecto.adoc`, v1.0, aprobado el 08/12/2026)
+| **Presupuesto Máximo Autorizado** | 4.119,50 € (contingencia incluida según Mandato)
+| **Plazo Máximo de Ejecución** | 12 semanas (del 08/12/2026 al 02/03/2027)
 |===
 
 == Misión, Objetivos y Resultados del Trabajo
 
-El presente documento formaliza la definición funcional y técnica a alto nivel (QUÉ se requiere, sin condicionar el detalle operativo interno del equipo ejecutor) del proyecto **APIA (PRJ-2026-05)**, sirviendo como pliego de referencia para la elaboración de la Propuesta/Oferta y garantizando trazabilidad directa con el Mandato aprobado.
+El presente documento formaliza la definición funcional y técnica a alto nivel (qué se requiere, sin condicionar el detalle operativo interno del equipo ejecutor) del proyecto **APIA (PRJ-2026-05)**, sirviendo como pliego de referencia para la elaboración de la Propuesta/Oferta y garantizando trazabilidad directa con el Mandato aprobado.
 
 * **Misión del encargo:** Diseñar, desarrollar, validar y desplegar un asistente personal inteligente privado, de carácter monousuario, que elimine la fricción operativa en el registro diario de compromisos académicos y personales mediante un canal conversacional inmediato (Telegram) integrado con Google Workspace, acompañado de un panel web privado de consulta centralizada y ejecutado en infraestructura doméstica aislada sin exposición pública a Internet.
 
@@ -143,7 +143,7 @@ Cada requerimiento funcional queda codificado (`RF-01` a `RF-08`) para su regist
 
 == Calendario e Hitos Principales del Proyecto
 
-Descomposición preliminar en grandes fases e hitos verificables (duración 0 días) ajustada a las **12 semanas** autorizadas desde la aprobación del Mandato (`30/10/2026`). Las fechas definitivas quedarán consolidadas en la Línea Base de OpenProject durante la Fase 3.
+Descomposición preliminar en grandes fases e hitos verificables (duración 0 días) ajustada a las **12 semanas** autorizadas desde la aprobación del Mandato (`08/12/2026`). Las fechas definitivas quedarán consolidadas en la Línea Base de OpenProject durante la Fase 3.
 
 * **Subproyecto / Fase 1 — Análisis, Especificación y Arquitectura** (Semanas 1–2)
 * **Subproyecto / Fase 2 — Desarrollo e Integración del Núcleo (Bot, IA, Google Workspace y SQLite)** (Semanas 3–6)
@@ -156,22 +156,22 @@ Descomposición preliminar en grandes fases e hitos verificables (duración 0 d�
 
 | H1
 | Aprobación de especificaciones y diseño
-| 13/11/2026
+| 22/12/2026
 | Documento de arquitectura, modelo de datos SQLite y contrato de intenciones IA revisado y aprobado.
 
 | H2
 | Entrega de prototipo / MVP funcional del núcleo
-| 11/12/2026
+| 19/01/2027
 | Bot de Telegram operativo en entorno de pruebas con IA, integración Google Calendar/Tasks y control antiduplicados validado.
 
 | H3
 | Aceptación integral en entorno de pruebas (UAT)
-| 08/01/2027
+| 16/02/2027
 | Panel web privado (eventos + tareas) y endurecimiento Docker/Tailscale completados; acta de pruebas superada (< 15 s, > 90% acierto, 0 accesos no autorizados).
 
 | H4
 | Puesta en producción y cierre formal
-| 22/01/2027
+| 02/03/2027
 | Sistema desplegado en servidor privado, documentación técnica y de usuario entregada y acta de aceptación final firmada.
 |===
 
