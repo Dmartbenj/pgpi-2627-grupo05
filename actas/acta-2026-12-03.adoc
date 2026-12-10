@@ -1,0 +1,35 @@
+= Acta de Reunión: Lanzamiento del proyecto, roles y organización
+:revdate: 2026-12-03
+:icons: font
+
+* **Fecha y Hora:** 03/12/2026 - 16:15
+* **Tipo de Reunión:** Interna de equipo (reunión de lanzamiento del proyecto)
+* **Asistentes:** Kevin Manuel Rosello Mateo (Jefe de Proyecto), Mauricio Alexander Polanco Espino (Patrocinador), David Martínez Benjumea (Director Funcional / Cliente)
+
+== Orden del Día
+. Asignación de roles del equipo.
+. Reparto de entregables, plazos y responsabilidades.
+. Modo de trabajo y comunicación entre los miembros del equipo.
+
+== Acuerdos y Decisiones Tomadas
+* Kevin Manuel Rosello Mateo será el Jefe de Proyecto: liderará al equipo, elaborará la Planificación Detallada y gestionará el proyecto en OpenProject.
+* Mauricio Alexander Polanco Espino será el Patrocinador: emitirá el Mandato del Proyecto, supervisará su progreso y tomará las decisiones estratégicas junto al Jefe de Proyecto y al Director Funcional.
+* David Martínez Benjumea será el Director Funcional (Cliente): definirá los requisitos funcionales en la RFP y validará que la Propuesta y el resultado final los cumplen.
+* El nombre oficial del proyecto será APIA (Asistente Personal Inteligente para la Automatización de Gestión de Agenda y Tareas), y se usará igual en el repositorio y en OpenProject.
+* Además de su rol principal, cada miembro revisará y aportará mejoras a los entregables de los demás, para que todos participen en distintos roles del ciclo de vida.
+* Todo el trabajo se hará en ramas `feature/...` con Pull Request revisada por al menos un compañero antes de integrarse en `main`. Queda prohibido el push directo a `main`.
+* Cada reunión del equipo quedará registrada en un acta dentro de la carpeta `actas/`.
+
+== Plan de Acción (Tareas Asignadas)
+[cols="3,2,2", options="header"]
+|===
+| Acción | Responsable | Fecha Límite
+| Redactar el Mandato del Proyecto (01) | Mauricio Alexander Polanco Espino | 08/12/2026
+| Redactar la Definición del Proyecto / RFP (02) | David Martínez Benjumea | 09/12/2026
+| Redactar la Propuesta en respuesta a la RFP (03) | David Martínez Benjumea | 10/12/2026
+| Elaborar la Planificación Detallada (04) y montar el proyecto en OpenProject | Kevin Manuel Rosello Mateo | 11/12/2026
+| Redactar el Informe de Seguimiento Exitoso (05) | Mauricio Alexander Polanco Espino | 12/12/2026
+| Redactar el Informe de Seguimiento Fallido (06) | David Martínez Benjumea | 13/12/2026
+| Redactar el Informe de Cierre (07) | Kevin Manuel Rosello Mateo | 13/12/2026
+| Tener el bot operativo para la demostración final | Mauricio Alexander Polanco Espino | 13/12/2026
+|===
