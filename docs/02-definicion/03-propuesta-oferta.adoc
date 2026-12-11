@@ -186,40 +186,52 @@ El desarrollo detallado de la WBS, dependencias y camino crítico se formalizar�
 
 === Distribución de Tareas en el Equipo a Alto Nivel
 
-El esfuerzo total comprometido de **240 horas** ya incorpora la regla metodológica de **productividad máxima del 85%** (204 horas de trabajo técnico/gestión neto + 36 horas de reserva operativa del 15% para coordinación, revisiones cruzadas e imponderables):
+El esfuerzo total comprometido de **240 horas** ya incorpora la regla metodológica de **productividad máxima del 85%**, con 204 horas de trabajo técnico y 36 horas (el 15 %) para gestión, coordinación, revisiones cruzadas e imponderables.
 
-[cols="3,1,1,1,1", options="header"]
+[cols="3,1,1,1,1,1", options="header"]
 |===
-| Fase / Paquete de Trabajo | Jefe de Proyecto (h) | Arquitecto de Sistemas (h) | Analista / Programador (h) | Total Fase (h)
+| Fase / Paquete de Trabajo | Jefe de Proyecto (h) | Consultor Funcional (h) | Arquitecto de Sistemas (h) | Analista / Programador (h) | Total Fase (h)
 
-| Fase 1: Análisis, Especificación y Arquitectura
-| 12
-| 18
-| 10
-| **40**
-
-| Fase 2: Desarrollo e Integración del Núcleo
-| 16
-| 24
-| 50
-| **90**
-
-| Fase 3: Panel Web, Seguridad y Pruebas (UAT)
-| 18
-| 26
-| 30
-| **74**
-
-| Fase 4: Producción, Documentación y Cierre
+| Fase 1 — Análisis, Especificación y Arquitectura
+| -
 | 14
+| 24
+| -
+| **38**
+
+| Fase 2 — Desarrollo e Integración del Núcleo
+| -
+| -
+| 14
+| 68
+| **82**
+
+| Fase 3 — Panel Web, Seguridad y Pruebas (UAT)
+| -
+| -
+| -
+| 56
+| **56**
+
+| Fase 4 — Producción, Documentación y Cierre
+| -
 | 12
-| 10
+| 16
+| -
+| **28**
+
+| Gestión, coordinación e imponderables (transversal)
+| 36
+| -
+| -
+| -
 | **36**
 
 | **TOTAL ESFUERZO COMPROMETIDO**
-| **60**
-| **80**
-| **100**
+| **36**
+| **26**
+| **54**
+| **124**
 | **240**
 |===
 
@@ -227,6 +239,7 @@ El esfuerzo total comprometido de **240 horas** ya incorpora la regla metodológ
 
 * **Estructura del equipo del contratista:** Equipo compacto de **3 integrantes** con asignación clara de responsabilidades y rotación controlada de roles de revisión a lo largo del ciclo de vida para evitar cuellos de botella y asegurar calidad documental y técnica:
 ** **Jefe de Proyecto / Planificación y Control:** Dirección operativa, mantenimiento de OpenProject (WBS, Gantt, Baseline, costes), seguimiento semanal, gestión de riesgos/cambios y coordinación con el cliente.
+** **Consultor Funcional / Análisis y Aceptación.** Análisis detallado de requisitos y flujos, guía de usuario y preparación del acta de aceptación final con el cliente.
 ** **Arquitecto de Sistemas / Integración y Seguridad:** Diseño de arquitectura, configuración OAuth 2.0, contenedorización Docker, conectividad Tailscale, endurecimiento de seguridad y revisión de calidad técnica.
 ** **Analista-Programador / QA:** Desarrollo en Python del bot de Telegram, módulo NLP, persistencia SQLite, panel web privado y ejecución de las baterías de pruebas unitarias, integración y soporte UAT.
 
@@ -245,20 +258,25 @@ El equipo de 3 integrantes cubre las 240 horas totales aprobadas en el Mandato (
 |===
 | Perfil Profesional | Dedicación (horas) | Tarifa Unitaria (€/h) | Coste Total (€)
 
-| Jefe de Proyecto
-| 60 h
+| Jefe de Proyecto (incluye 10 h de reserva para imponderables)
+| 36 h
 | 15,00 €
-| 900,00 €
+| 540,00 €
+
+| Consultor Funcional
+| 26 h
+| 15,00 €
+| 390,00 €
 
 | Arquitecto de Sistemas
-| 80 h
+| 54 h
 | 15,00 €
-| 1.200,00 €
+| 810,00 €
 
 | Analista / Programador
-| 100 h
+| 124 h
 | 15,00 €
-| 1.500,00 €
+| 1.860,00 €
 
 | **Subtotal Personal**
 | **240 h**
