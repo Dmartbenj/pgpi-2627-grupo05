@@ -12,7 +12,7 @@
 | **Documento de Referencia** | Definición del Proyecto y RFP (`02-definicion-proyecto-rfp.adoc`, v1.0) y Mandato (`01-mandato-proyecto.adoc`, v1.0)
 | **Entidad Ofertante** | Equipo Técnico Grupo 05 (3 integrantes multidisciplinares)
 | **Presupuesto Ofertado** | 4.119,50 € (costes base 3.745,00 € + 10% reserva de contingencia)
-| **Plazo Comprometido** | 12 semanas desde T0 (`30/10/2026` al `22/01/2027`)
+| **Plazo Comprometido** | 12 semanas desde T0 (`08/12/2026` al `02/03/2027`)
 |===
 
 == Resumen para la Dirección (Ejecutivo)
@@ -68,7 +68,7 @@ Confirmamos la aceptación íntegra de todos los requerimientos funcionales (`RF
 
 | RF-06
 | Persistencia local, reintentos e idempotencia
-| Base de datos SQLite local que registra cada mensaje con clave de idempotencia, estado (`pendiente`, `completado`, `reintento`, `fallido`) y reintentos con espera exponencial ante fallos transitorios de API.
+| Base de datos SQLite local que registra cada mensaje con clave de idempotencia, estado de procesamiento y reintentos con espera exponencial ante fallos transitorios de API.
 | Simulación de fallos de red/API con 0 duplicados (`OBJ-NEG-03`).
 
 | RF-07
@@ -86,11 +86,11 @@ Confirmamos la aceptación íntegra de todos los requerimientos funcionales (`RF
 
 == Objetivos y Alcance de la Propuesta
 
-* **Objetivos comprometidos (match exacto con Mandato y RFP):**
-** **OBJ-NEG-01:** Reducir en al menos un **60%** el tiempo medio de registro manual (50 s), alcanzando un tiempo medio inferior a **15 segundos** por operación.
-** **OBJ-NEG-02:** Centralizar en una sola vista los eventos con permisos de escritura y las listas de tareas pendientes de la cuenta personal de Google del usuario.
-** **OBJ-NEG-03:** Alcanzar una tasa de acierto superior al **90%** en la interpretación y creación correcta de eventos y tareas en español, evitando duplicados.
-** **OBJ-NEG-04:** Restringir el acceso al bot y al panel web exclusivamente al usuario autorizado sin exponer puertos hacia Internet.
+* **Objetivos comprometidos (trazabilidad literal con el Mandato y la RFP):**
+** **OBJ-NEG-01 (Agilización del registro de compromisos):** Reducir en al menos un **60%** el tiempo medio necesario para registrar un evento o una tarea respecto al procedimiento manual tradicional. Se logra un registro de tiempo inferior a 15 segundos.
+** **OBJ-NEG-02 (Unificación de la consulta de agenda y tareas):** Centralizar en una sola vista los eventos con permisos de escritura y las listas de tareas pendientes de la cuenta personal de Google del usuario.
+** **OBJ-NEG-03 (Fiabilidad e integridad de las operaciones):** Alcanzar una tasa de acierto superior al **90%** en la interpretación y creación correcta de eventos y tareas a partir de peticiones habituales en español.
+** **OBJ-NEG-04 (Aislamiento y control de acceso al entorno privado):** Garantizar que el acceso al bot conversacional y al panel web privado quede restringido exclusivamente al usuario autorizado, sin exponer puertos de administración o consulta hacia la Internet.
 
 * **Alcance incluido:** Análisis técnico detallado, desarrollo completo de los módulos `RF-01` a `RF-08`, contenedorización y endurecimiento de seguridad, ejecución de pruebas unitarias, integración y soporte UAT, puesta en producción en el servidor doméstico del cliente y entrega de documentación técnica, de operación, usuario y gestión.
 * **Exclusiones y dependencias del cliente:**
@@ -144,7 +144,7 @@ Proponemos una arquitectura desacoplada en dos contenedores ligeros sobre el ser
 
 === Hitos y Entregables en el Tiempo
 
-Tomando como fecha de arranque **T0 = 30/10/2026** (aprobación del Mandato), comprometemos el siguiente calendario de hitos verificables (duración 0 días):
+Tomando como fecha de arranque **T0 = 08/12/2026** (aprobación del Mandato), comprometemos el siguiente calendario de hitos verificables (duración 0 días):
 
 [cols="1,3,2,2,3", options="header"]
 |===
@@ -153,25 +153,25 @@ Tomando como fecha de arranque **T0 = 30/10/2026** (aprobación del Mandato), co
 | H1
 | Aprobación de especificaciones y diseño
 | T0 + 2 semanas
-| 13/11/2026
+| 22/12/2026
 | `E1`: Arquitectura, modelo SQLite y contrato de intenciones IA aprobado.
 
 | H2
 | Entrega de prototipo / MVP funcional del núcleo
 | T0 + 6 semanas
-| 11/12/2026
+| 19/01/2027
 | `E2`: Bot Telegram + IA + Google Calendar/Tasks + SQLite operativo en pruebas sin duplicados.
 
 | H3
 | Aceptación integral en entorno de pruebas (UAT)
 | T0 + 10 semanas
-| 08/01/2027
+| 16/02/2027
 | `E3` y `E4`: Panel web privado (eventos + tareas), endurecimiento Docker/Tailscale y acta UAT superada (< 15 s, > 90% acierto, 0 accesos externos).
 
 | H4
 | Puesta en producción y cierre formal
 | T0 + 12 semanas
-| 22/01/2027
+| 02/03/2027
 | `E5`: Sistema desplegado en servidor privado, documentación final completa y acta de aceptación firmada.
 |===
 
@@ -179,10 +179,10 @@ Tomando como fecha de arranque **T0 = 30/10/2026** (aprobación del Mandato), co
 
 El desarrollo detallado de la WBS, dependencias y camino crítico se formalizará en la Fase 3 (`04-planificacion-detallada.adoc` y OpenProject). A alto nivel, los trabajos se estructuran en cuatro grandes paquetes:
 
-* **Fase 1 — Análisis, Especificación y Arquitectura (Semanas 1–2 | 30/10/2026 – 13/11/2026):** Refinamiento de requisitos `RF-01..08`, diseño del modelo SQLite, especificación del contrato NLP y preparación del repositorio y entorno base de pruebas.
-* **Fase 2 — Desarrollo e Integración del Núcleo (Semanas 3–6 | 16/11/2026 – 11/12/2026):** Implementación del bot de Telegram con lista blanca, integración OpenAI con validación estricta, conectores OAuth 2.0 para Google Calendar/Tasks y motor de persistencia/reintentos en SQLite.
-* **Fase 3 — Panel Web Privado, Seguridad y Pruebas Integrales (Semanas 7–10 | 14/12/2026 – 08/01/2027):** Desarrollo del panel web de solo lectura (eventos 7 días y tareas pendientes), contenedorización Docker Compose con mínimo privilegio, aislamiento Tailscale y ejecución de las pruebas de aceptación (UAT).
-* **Fase 4 — Puesta en Producción, Documentación Final y Cierre (Semanas 11–12 | 11/01/2027 – 22/01/2027):** Despliegue definitivo en el servidor privado del cliente, verificación post-despliegue, entrega de manuales y documentación de cierre y transferencia operativa.
+* **Fase 1 — Análisis, Especificación y Arquitectura (Semanas 1–2 | 08/12/2026 – 22/12/2026):** Refinamiento de requisitos `RF-01..08`, diseño del modelo SQLite, especificación del contrato NLP y preparación del repositorio y entorno base de pruebas.
+* **Fase 2 — Desarrollo e Integración del Núcleo (Semanas 3–6 | 23/12/2026 – 19/01/2027):** Implementación del bot de Telegram con lista blanca, integración OpenAI con validación estricta, conectores OAuth 2.0 para Google Calendar/Tasks y motor de persistencia/reintentos en SQLite.
+* **Fase 3 — Panel Web Privado, Seguridad y Pruebas Integrales (Semanas 7–10 | 20/01/2027 – 16/02/2027):** Desarrollo del panel web de solo lectura (eventos 7 días y tareas pendientes), contenedorización Docker Compose con mínimo privilegio, aislamiento Tailscale y ejecución de las pruebas de aceptación (UAT).
+* **Fase 4 — Puesta en Producción, Documentación Final y Cierre (Semanas 11–12 | 17/02/2027 – 02/03/2027):** Despliegue definitivo en el servidor privado del cliente, verificación post-despliegue, entrega de manuales y documentación de cierre y transferencia operativa.
 
 === Distribución de Tareas en el Equipo a Alto Nivel
 
