@@ -1,65 +1,220 @@
 = Definición del Proyecto y Petición de Oferta (RFP / Call for Proposals)
-:author: [Cliente / Equipo Funcional]
+:author: David Martínez Benjumea (Cliente / Director Funcional)
 :revnumber: 1.0
 :revdate: {docdate}
 :toc:
 :sectnums:
 :icons: font
 
-== Misión, Objetivos y Resultados del Trabajo
-[Contextualizar el encargo para el proveedor (interno o externo) asegurando la total coincidencia (match) con los objetivos del cliente recogidos en el Mandato.]
+[cols="1,3"]
+|===
+| **Código de Proyecto** | PRJ-2026-05
+| **Nombre del Proyecto** | Asistente Personal Inteligente para la Automatización de Gestión de Agenda y Tareas (APIA)
+| **Documento de Referencia** | Mandato del Proyecto (`01-mandato-proyecto.adoc`, v1.0, aprobado el 08/12/2026)
+| **Presupuesto Máximo Autorizado** | 4.119,50 € (contingencia incluida según Mandato)
+| **Plazo Máximo de Ejecución** | 12 semanas (del 08/12/2026 al 02/03/2027)
+|===
 
-* **Misión del encargo:** [Propósito del contrato/proyecto.]
-* **Resultados esperados:** [Productos, aplicaciones, servicios y documentación a entregar.]
+== Misión, Objetivos y Resultados del Trabajo
+
+El presente documento formaliza la definición funcional y técnica a alto nivel (qué se requiere, sin condicionar el detalle operativo interno del equipo ejecutor) del proyecto **APIA (PRJ-2026-05)**, sirviendo como pliego de referencia para la elaboración de la Propuesta/Oferta y garantizando trazabilidad directa con el Mandato aprobado.
+
+* **Misión del encargo:** Diseñar, desarrollar, validar y desplegar un asistente personal inteligente privado, de carácter monousuario, que elimine la fricción operativa en el registro diario de compromisos académicos y personales mediante un canal conversacional inmediato (Telegram) integrado con Google Workspace, acompañado de un panel web privado de consulta centralizada y ejecutado en infraestructura doméstica aislada sin exposición pública a Internet.
+
+* **Objetivos de negocio del cliente (trazabilidad literal con el Mandato):**
+** **OBJ-NEG-01 (Agilización del registro de compromisos):** Reducir en al menos un **60%** el tiempo medio necesario para registrar un evento o una tarea respecto al procedimiento manual tradicional. Se logra un registro de tiempo inferior a 15 segundos.
+** **OBJ-NEG-02 (Unificación de la consulta de agenda y tareas):** Centralizar en una sola vista los eventos con permisos de escritura y las listas de tareas pendientes de la cuenta personal de Google del usuario.
+** **OBJ-NEG-03 (Fiabilidad e integridad de las operaciones):** Alcanzar una tasa de acierto superior al **90%** en la interpretación y creación correcta de eventos y tareas a partir de peticiones habituales en español.
+** **OBJ-NEG-04 (Aislamiento y control de acceso al entorno privado):** Garantizar que el acceso al bot conversacional y al panel web privado quede restringido exclusivamente al usuario autorizado, sin exponer puertos de administración o consulta hacia la Internet.
+
+* **Objetivos del proyecto (trazabilidad literal con el Mandato):**
+** **OBJ-PRJ-01 (Asistente conversacional en Telegram):** Formalizar, completar y validar el bot de Telegram capaz de recibir mensajes de texto en lenguaje natural, gestionar colas de procesamiento asíncrono y devolver confirmaciones claras con enlaces directos a los recursos creados *(vinculado a OBJ-NEG-01 y OBJ-NEG-03)*.
+** **OBJ-PRJ-02 (Módulo de interpretación en lenguaje natural):** Consolidar el componente de procesamiento mediante inteligencia artificial con validación estricta de datos y resolución temporal relativa capaz de identificar intenciones (`crear_evento`, `crear_tarea`, `listar`, `no_entendido`) y extraer sus parámetros *(vinculado a OBJ-NEG-01 y OBJ-NEG-03)*.
+** **OBJ-PRJ-03 (Integración resiliente con Google Workspace):** Disponer de un conector autenticado mediante OAuth 2.0 con Google Calendar y Google Tasks que soporte selección de múltiples calendarios personales, gestión de reintentos ante fallos temporales y prevención de duplicados *(vinculado a OBJ-NEG-02 y OBJ-NEG-03)*.
+** **OBJ-PRJ-04 (Panel web privado de consulta):** Desarrollar, integrar y desplegar una interfaz web ligera de solo lectura que muestre de forma centralizada los eventos de los próximos 7 días.
+** **OBJ-PRJ-05 (Endurecimiento del entorno y controles de seguridad):** Configurar el despliegue contenedorizado aplicando principio de mínimo privilegio, separación de credenciales entre servicios y listas blancas de acceso *(vinculado a OBJ-NEG-04)*.
+** **OBJ-PRJ-06 (Plan de pruebas y validación):** Elaborar y ejecutar una batería de pruebas funcionales, de tolerancia a fallos y de control de acceso que verifique el cumplimiento de los criterios de aceptación antes del cierre *(vinculado a OBJ-NEG-01, OBJ-NEG-02, OBJ-NEG-03 y OBJ-NEG-04)*.
+** **OBJ-PRJ-07 (Despliegue operativo y documentación del proyecto):** Realizar la puesta en producción estable en el servidor privado y entregar la documentación de arquitectura, manual de despliegue/operación, guía de usuario y entregables de gestión del ciclo de vida *(vinculado a todos los OBJ-NEG)*.
+
+NOTE: En coherencia con `OBJ-NEG-02` y por acuerdo del equipo, el panel web privado de `OBJ-PRJ-04` mostrará también las listas de tareas pendientes de Google Tasks, además de los eventos de los próximos 7 días. Este alcance queda recogido en `RF-07`.
+
+* **Exclusiones explícitas del alcance:** Quedan fuera de esta contratación el soporte multiusuario o múltiples cuentas independientes de Google; el procesamiento de audio o archivos multimedia; la edición, reprogramación o eliminación de eventos y tareas existentes desde Telegram; y el desarrollo de aplicaciones móviles nativas o despliegues en servidores cloud públicos expuestos a Internet.
 
 == Alcance Funcional y Tareas del Contratista
+
 === Requerimientos Funcionales (A alto nivel)
-[cols="1,2,4,1", options="header"]
+
+Cada requerimiento funcional queda codificado (`RF-01` a `RF-08`) para su registro como paquete de trabajo (*Feature/Specification*) en OpenProject y su correspondencia exacta en la Propuesta.
+
+[cols="1,2,4,2,1", options="header"]
 |===
-| ID | Módulo / Proceso | Descripción del Requerimiento | Prioridad
-| RF-01 | [Nombre] | [Descripción detallada de lo que debe hacer el sistema] | Alta
-| RF-02 | [Nombre] | [Descripción detallada] | Media
+| ID | Módulo / Proceso | Descripción del Requerimiento | Trazabilidad | Prioridad
+
+| RF-01
+| Bot de Telegram y control de acceso
+| El sistema debe recibir mensajes de texto en español a través de un bot privado de Telegram restringido exclusivamente al identificador de usuario autorizado (lista blanca), gestionar una cola de procesamiento asíncrono y responder con confirmación clara incluyendo enlace directo al evento o tarea creado.
+| OBJ-NEG-01, OBJ-NEG-04, OBJ-PRJ-01
+| Alta
+
+| RF-02
+| Interpretación en lenguaje natural (IA)
+| El sistema debe analizar cada mensaje de texto mediante una API de modelo de lenguaje para clasificar la intención (`crear_evento`, `crear_tarea`, `listar`, `no_entendido`), resolver expresiones temporales relativas (ej. "mañana a las 10", "el próximo lunes") y extraer parámetros estructurados con validación estricta antes de ejecutar acciones.
+| OBJ-NEG-01, OBJ-NEG-03, OBJ-PRJ-02
+| Alta
+
+| RF-03
+| Gestión de eventos en Google Calendar
+| El sistema debe crear eventos (con franja horaria definida o de día completo) sobre cualquiera de los calendarios personales con permisos de escritura de la cuenta de Google del usuario, utilizando autenticación OAuth 2.0.
+| OBJ-NEG-01, OBJ-NEG-02, OBJ-PRJ-03
+| Alta
+
+| RF-04
+| Gestión de tareas en Google Tasks
+| El sistema debe crear tareas con título, notas opcionales y fecha de vencimiento en las listas configuradas de Google Tasks de la cuenta personal del usuario, utilizando autenticación OAuth 2.0.
+| OBJ-NEG-01, OBJ-NEG-02, OBJ-PRJ-03
+| Alta
+
+| RF-05
+| Consulta rápida desde Telegram
+| El sistema debe permitir al usuario consultar sus compromisos del día (eventos programados y tareas pendientes) mediante una petición conversacional en lenguaje natural (`listar`) o comando dedicado en Telegram.
+| OBJ-NEG-02, OBJ-PRJ-01, OBJ-PRJ-03
+| Alta
+
+| RF-06
+| Persistencia local, reintentos e idempotencia
+| El sistema debe registrar cada petición y su estado de procesamiento en una base de datos local ligera (SQLite) para garantizar trazabilidad operativa, ejecutar reintentos automáticos ante errores transitorios de APIs externas y prevenir la creación de eventos o tareas duplicados.
+| OBJ-NEG-03, OBJ-PRJ-03
+| Alta
+
+| RF-07
+| Panel web privado de consulta unificada
+| El sistema debe ofrecer una interfaz web ligera de solo lectura, accesible únicamente desde la red privada virtual del usuario (Tailscale), que consolide en una sola vista los eventos de los próximos 7 días de los calendarios activos y las listas de tareas pendientes de Google Tasks.
+| OBJ-NEG-02, OBJ-NEG-04, OBJ-PRJ-04
+| Alta
+
+| RF-08
+| Despliegue seguro y aislamiento del entorno
+| El sistema debe ejecutarse en contenedores aplicando principio de mínimo privilegio, separación de credenciales entre el servicio del bot y el servicio web, permisos restringidos de sistema de archivos sobre el token OAuth (acceso en solo lectura para el panel web) y ausencia total de puertos expuestos hacia Internet.
+| OBJ-NEG-04, OBJ-PRJ-05
+| Alta
 |===
 
 === Documentación de Datos y Procesos del Sistema
-* **Entidades de datos principales y volúmenes estimados:** [Ej. Clientes (400.000 registros), Transacciones (50.000/mes).]
-* **Procesos de negocio impactados:** [Describir cómo cambian los flujos de trabajo actuales.]
+
+* **Entidades de datos principales y volúmenes estimados:**
+** **Usuario autorizado y configuración:** 1 único usuario final, 1 identificador de Telegram en lista blanca, credenciales OAuth 2.0 de 1 cuenta de Google y mapeo de calendarios/listas activos (menos de 10 calendarios/listas).
+** **Mensajes y cola de operaciones (SQLite):** Registro de peticiones recibidas, marca temporal, clave de idempotencia, intención detectada, estado de procesamiento y contador de reintentos. Volumen estimado según Mandato: ~15 operaciones/semana durante 40 semanas lectivas (**~600 registros/año**).
+** **Eventos de agenda (Google Calendar):** Título, calendario destino, fecha/hora de inicio y fin (o indicador de día completo), descripción y enlace externo. Volumen estimado: 300–400 eventos/año gestionados a través del asistente.
+** **Tareas pendientes (Google Tasks):** Título, lista destino, fecha de vencimiento, notas y estado de finalización. Volumen estimado: 200–300 tareas/año.
+
+* **Procesos de negocio impactados:**
+** *Proceso 1 — Registro de eventos y tareas:* Sustituye la apertura manual de Google Calendar o Google Tasks, la navegación por menús y el rellenado de formularios (~50 segundos por operación) por un único mensaje de texto en Telegram con confirmación automática en menos de 15 segundos.
+** *Proceso 2 — Consulta diaria y semanal de compromisos:* Sustituye la revisión fragmentada de múltiples calendarios y listas en aplicaciones separadas por una vista unificada de eventos (próximos 7 días) y tareas pendientes tanto en el panel web privado como bajo demanda en Telegram.
+** *Proceso 3 — Control de errores e integridad:* Sustituye el riesgo de pérdida de avisos o duplicidad manual por un flujo trazable con validación estructurada, reintentos automáticos y control de idempotencia.
 
 === Tareas Exigidas al Contratista y Estándares de Calidad
-* **Tareas obligatorias:** [Análisis detallado, desarrollo/parametrización, pruebas unitarias e integración, soporte a pruebas de aceptación (UAT), formación y documentación.]
-* **Estándares de calidad requeridos:** [Normativas técnicas, tiempos de respuesta, disponibilidad, seguridad y criterios de aceptación.]
+
+* **Tareas obligatorias del contratista:**
+. Análisis detallado de especificaciones funcionales y diseño de arquitectura (integración Telegram, IA, Google Workspace, SQLite y panel web).
+. Desarrollo, integración y parametrización de todos los módulos recogidos en `RF-01` a `RF-08`.
+. Contenedorización, despliegue en el servidor privado local y aplicación de medidas de endurecimiento de seguridad.
+. Diseño y ejecución de pruebas unitarias, de integración, de tolerancia a fallos y soporte completo a las pruebas de aceptación (UAT) con el usuario final.
+. Elaboración y entrega de toda la documentación técnica, de operación, guía de usuario y documentación de gestión del proyecto.
+. Transferencia de conocimiento básica para la operación diaria y realización manual de copias de seguridad de la base de datos SQLite.
+
+* **Estándares de calidad requeridos (Requerimientos No Funcionales y Criterios de Aceptación):**
+** **RNF-01 (Rendimiento / Agilidad):** Reducción mínima del **60%** respecto al tiempo base manual (50 s), alcanzando un tiempo medio de registro inferior a **15 segundos** por operación. *Criterio de aceptación:* medición cronometrada de 20 operaciones representativas durante UAT.
+** **RNF-02 (Precisión funcional e integridad):** Tasa de acierto superior al **90%** en interpretación y creación de eventos/tareas en español, con **0 duplicados** ante fallos transitorios simulados. *Criterio de aceptación:* batería controlada de al menos 40 frases en lenguaje natural.
+** **RNF-03 (Unificación visual):** Visualización íntegra de todos los calendarios con permisos de escritura y listas de tareas activas sin requerir cambio de aplicación. *Criterio de aceptación:* verificación funcional sobre el panel web privado y el comando de consulta en Telegram.
+** **RNF-04 (Seguridad y aislamiento):** Cero puertos abiertos hacia Internet (servidor detrás de NAT), acceso exclusivo al panel web vía Tailscale, rechazo automático de cualquier identificador de Telegram no autorizado y principio de mínimo privilegio en contenedores y credenciales. *Criterio de aceptación:* auditoría de configuración de red y pruebas de intento de acceso no autorizado.
+** **RNF-05 (Tolerancia a fallos y mantenibilidad):** Gestión controlada de caídas temporales de APIs externas (Telegram, OpenAI, Google) sin pérdida silenciosa de peticiones, registro de logs estructurados y código versionado en repositorio Git.
 
 == Aspectos de Infraestructura y Entornos
-* **Equipamiento y Hardware:** [Servidores, cloud, puestos cliente.]
-* **Software base y Licencias:** [Sistemas operativos, SGBD, middleware, licencias existentes o a adquirir.]
-* **Instalaciones y Conectividad:** [Ubicación física o acceso remoto/VPN requerido.]
-* **Documentación exigida:** [Diseño del sistema, Operación y Manuales de usuario.]
+
+* **Equipamiento y Hardware:** Servidor doméstico privado ya disponible propiedad del cliente/promotor (operando detrás de NAT sin IP pública expuesta). Se contempla una amortización proporcional y consumo eléctrico durante el proyecto de 120,00 € según el Mandato.
+* **Software base y Licencias:**
+** Entorno de ejecución en Linux con contenedorización (Docker / Docker Compose) bajo licencias de software libre.
+** Lenguaje de desarrollo Python y motor de persistencia local SQLite (código abierto, sin costes de licencia).
+** Servicios externos bajo API: Telegram Bot API (capa gratuita), Google Workspace APIs — Calendar y Tasks (capa gratuita mediante proyecto OAuth 2.0 personal) y API de procesamiento de lenguaje natural de OpenAI (consumo bajo demanda con tope de 25,00 € en desarrollo y pruebas).
+* **Instalaciones y Conectividad:** Ejecución íntegra en infraestructura privada local sin alquiler de servidores cloud ni dominio público. El acceso remoto administrativo y la consulta del panel web privado se realizarán exclusivamente a través de la red privada virtual **Tailscale**.
+* **Documentación exigida:**
+** Documento de diseño y arquitectura del sistema (incluyendo modelo de datos SQLite, flujos e integraciones OAuth/API).
+** Manual de despliegue, configuración de contenedores, operación y procedimiento de copias de seguridad manuales de SQLite.
+** Guía rápida de usuario (uso del bot en Telegram y consulta en el panel web).
+** Acta de pruebas y aceptación (evidencias de las 20 operaciones cronometradas, 40 frases de prueba y pruebas de seguridad).
 
 == Calendario e Hitos Principales del Proyecto
-[Descomposición preliminar del proyecto (Project Breakdown) en subproyectos e hitos de control (QUÉ, sin entrar en el CÓMO de las tareas internas):]
+
+Descomposición preliminar en grandes fases e hitos verificables (duración 0 días) ajustada a las **12 semanas** autorizadas desde la aprobación del Mandato (`08/12/2026`). Las fechas definitivas quedarán consolidadas en la Línea Base de OpenProject durante la Fase 3.
+
+* **Subproyecto / Fase 1 — Análisis, Especificación y Arquitectura** (Semanas 1–2)
+* **Subproyecto / Fase 2 — Desarrollo e Integración del Núcleo (Bot, IA, Google Workspace y SQLite)** (Semanas 3–6)
+* **Subproyecto / Fase 3 — Panel Web Privado, Seguridad y Pruebas Integrales (UAT)** (Semanas 7–10)
+* **Subproyecto / Fase 4 — Puesta en Producción, Documentación Final y Cierre** (Semanas 11–12)
 
 [cols="1,3,2,3", options="header"]
 |===
 | Hito | Nombre del Hito | Fecha Objetivo | Entregable / Criterio de Verificación
-| H1 | Aprobación de especificaciones y diseño | [DD/MM/AAAA] | Documento de diseño funcional y técnico firmado
-| H2 | Entrega de prototipo / MVP | [DD/MM/AAAA] | Prototipo operativo validado en entorno de pruebas
-| H3 | Aceptación en entorno de pruebas | [DD/MM/AAAA] | Acta de pruebas de integración y rendimiento superadas
-| H4 | Puesta en producción y cierre | [DD/MM/AAAA] | Sistema en producción, usuarios formados y documentación entregada
+
+| H1
+| Aprobación de especificaciones y diseño
+| 22/12/2026
+| Documento de arquitectura, modelo de datos SQLite y contrato de intenciones IA revisado y aprobado.
+
+| H2
+| Entrega de prototipo / MVP funcional del núcleo
+| 19/01/2027
+| Bot de Telegram operativo en entorno de pruebas con IA, integración Google Calendar/Tasks y control antiduplicados validado.
+
+| H3
+| Aceptación integral en entorno de pruebas (UAT)
+| 16/02/2027
+| Panel web privado (eventos + tareas) y endurecimiento Docker/Tailscale completados; acta de pruebas superada (< 15 s, > 90% acierto, 0 accesos no autorizados).
+
+| H4
+| Puesta en producción y cierre formal
+| 02/03/2027
+| Sistema desplegado en servidor privado, documentación técnica y de usuario entregada y acta de aceptación final firmada.
 |===
 
 == Requerimientos de Equipo, Organización y Gestión
-* **Perfiles mínimos exigidos:** [Ej. 1 Jefe de Proyecto senior, 1 Arquitecto de Sistemas, X Analistas-Programadores.]
-* **Procesos de gestión y seguimiento:** [Periodicidad de reuniones de seguimiento, formato de informes de avance, gestión de incidencias y cambios.]
+
+* **Perfiles mínimos exigidos:** El proyecto se ejecutará con un equipo multidisciplinar de **3 integrantes** que cubrirán de forma coordinada el esfuerzo máximo presupuestado en el Mandato (**240 horas totales**, equivalentes a una media de 80 h/integrante a una tarifa de referencia de 15,00 €/h = 3.600,00 €), rotando y desempeñando los roles clave del ciclo de vida:
+** **Jefe de Proyecto / Responsable de Planificación:** Gestión de alcance, cronograma, presupuesto, riesgos, OpenProject y seguimiento de hitos.
+** **Arquitecto de Sistemas / Especialista en Integración y Seguridad:** Diseño de arquitectura, contenedorización Docker, conectividad Tailscale, gestión de OAuth 2.0 y endurecimiento.
+** **Analista-Programador / Responsable de QA:** Implementación del bot de Telegram, módulo de interpretación IA, persistencia SQLite, panel web privado y ejecución de baterías de pruebas.
+
+* **Procesos de gestión y seguimiento:**
+** **Planificación y productividad:** En la Fase 3 (Plan Definitivo) la estimación de esfuerzos deberá aplicar obligatoriamente un **factor máximo de productividad del 85%**, reservando un 15% de margen para reuniones de coordinación, gestión e imponderables.
+** **Herramientas y trazabilidad:** Seguimiento operativo mediante **OpenProject** (WBS, Gantt, Línea Base, imputación de horas y costes) sincronizado con el repositorio documental en **GitHub** (entregables en AsciiDoc, revisión obligatoria por Pull Request sin push directo a `main` y referencia `#ID` en commits).
+** **Seguimiento y control:** Reuniones periódicas semanales con acta registrada en `actas/`, informes de seguimiento sobre la comparativa *Baseline vs. Real*, y gestión formal de cambios (RFC) e incidencias (Issues/Riesgos) con evaluación de impacto en plazo y coste antes de su aprobación.
 
 == Aspectos Administrativos, Legales y Criterios de Adjudicación
-* **Propiedad intelectual:** [Titularidad del código fuente y entregables.]
-* **Condiciones económicas y penalizaciones:** [Forma de facturación por hitos, garantías y penalizaciones por retraso.]
+
+* **Propiedad intelectual y privacidad de datos:**
+** La titularidad íntegra del código fuente, configuraciones de despliegue, scripts de base de datos y documentación generada corresponderá al cliente/promotor desde su entrega y validación.
+** El contratista garantizará la confidencialidad absoluta sobre las credenciales OAuth, tokens de API y datos personales de agenda/tareas empleados durante las pruebas, eliminando cualquier dato personal de entornos temporales al cierre del proyecto.
+
+* **Condiciones económicas, presupuesto tope y penalizaciones:**
+** **Presupuesto máximo de licitación:** **4.119,50 €** (3.600,00 € de personal + 120,00 € de infraestructura/consumo + 25,00 € de API IA en pruebas + 374,50 € de reserva de contingencia del 10%). La oferta no podrá superar este importe y deberá detallar además la estimación de costes recurrentes de mantenimiento post-implantación (referencia del Mandato: 375,00 €/año).
+** **Forma de facturación / certificación por hitos:** 15% a la aprobación de H1, 30% a la validación de H2, 35% a la firma del acta de aceptación H3 y 20% a la puesta en producción y cierre formal (H4).
+** **Garantía y penalizaciones:** Garantía de corrección de defectos críticos o bloqueantes durante 30 días naturales tras H4 sin coste adicional. Los retrasos imputables al contratista en los hitos críticos H3 o H4 superiores a 5 días laborables sin causa justificada ni RFC aprobada conllevarán una penalización del 2% del importe del hito por cada semana de demora (con un tope máximo del 10% del contrato).
+
 * **Criterios de valoración de ofertas (Scoring):**
+
 [cols="3,1", options="header"]
 |===
 | Criterio de Evaluación | Peso (%)
-| Calidad técnica de la solución y enfoque metodológico | 40%
-| Presupuesto económico | 30%
-| Equipo de trabajo y experiencia en proyectos similares | 20%
-| Plazos de entrega y plan de soporte/mantenimiento | 10%
+
+| Calidad técnica de la solución, seguridad (aislamiento/Tailscale) y enfoque metodológico
+| 40%
+
+| Adecuación del presupuesto económico y transparencia del desglose (dentro del tope de 4.119,50 €)
+| 30%
+
+| Equipo de trabajo, asignación de perfiles y experiencia en integraciones Python/IA/Google APIs
+| 20%
+
+| Viabilidad del calendario de hitos (regla del 85%) y plan de soporte/mantenimiento post-cierre
+| 10%
 |===
