@@ -27,14 +27,16 @@ El presente documento formaliza la definición funcional y técnica a alto nivel
 ** **OBJ-NEG-03 (Fiabilidad e integridad de las operaciones):** Alcanzar una tasa de acierto superior al **90%** en la interpretación y creación correcta de eventos y tareas a partir de peticiones habituales en español.
 ** **OBJ-NEG-04 (Aislamiento y control de acceso al entorno privado):** Garantizar que el acceso al bot conversacional y al panel web privado quede restringido exclusivamente al usuario autorizado, sin exponer puertos de administración o consulta hacia la Internet.
 
-* **Resultados esperados (entregables vinculados a los objetivos del proyecto):**
-** **OBJ-PRJ-01 — Asistente conversacional en Telegram:** Bot de Telegram validado para recibir texto en lenguaje natural en español, procesar peticiones de forma asíncrona y devolver confirmaciones con enlaces directos a los recursos creados *(OBJ-NEG-01, OBJ-NEG-03, OBJ-NEG-04)*.
-** **OBJ-PRJ-02 — Módulo de interpretación en lenguaje natural (IA):** Componente de procesamiento con validación estricta de datos y resolución temporal relativa para las intenciones `crear_evento`, `crear_tarea`, `listar` y `no_entendido` *(OBJ-NEG-01, OBJ-NEG-03)*.
-** **OBJ-PRJ-03 — Integración resiliente con Google Workspace:** Conector autenticado por OAuth 2.0 contra Google Calendar (multicalendario) y Google Tasks con gestión de reintentos y prevención de duplicados respaldada por persistencia local *(OBJ-NEG-02, OBJ-NEG-03)*.
-** **OBJ-PRJ-04 — Panel web privado de consulta:** Interfaz web ligera de solo lectura que centraliza en una única vista los eventos de los próximos 7 días y las listas de tareas pendientes de la cuenta personal de Google *(OBJ-NEG-02, OBJ-NEG-04)*.
-** **OBJ-PRJ-05 — Endurecimiento del entorno y controles de seguridad:** Despliegue contenedorizado con principio de mínimo privilegio, separación de credenciales entre servicios, lista blanca de acceso y aislamiento mediante VPN privada *(OBJ-NEG-04)*.
-** **OBJ-PRJ-06 — Plan de pruebas y validación:** Batería ejecutada y documentada de pruebas funcionales, de rendimiento temporal, de tolerancia a fallos y de control de acceso *(OBJ-NEG-01 a OBJ-NEG-04)*.
-** **OBJ-PRJ-07 — Despliegue operativo y documentación del proyecto:** Sistema en producción estable en el servidor privado local junto con la documentación de arquitectura, manual de despliegue/operación, guía de usuario y entregables formales del ciclo de vida *(todos los OBJ-NEG)*.
+* **Objetivos del proyecto (trazabilidad literal con el Mandato):**
+** **OBJ-PRJ-01 (Asistente conversacional en Telegram):** Formalizar, completar y validar el bot de Telegram capaz de recibir mensajes de texto en lenguaje natural, gestionar colas de procesamiento asíncrono y devolver confirmaciones claras con enlaces directos a los recursos creados *(vinculado a OBJ-NEG-01 y OBJ-NEG-03)*.
+** **OBJ-PRJ-02 (Módulo de interpretación en lenguaje natural):** Consolidar el componente de procesamiento mediante inteligencia artificial con validación estricta de datos y resolución temporal relativa capaz de identificar intenciones (`crear_evento`, `crear_tarea`, `listar`, `no_entendido`) y extraer sus parámetros *(vinculado a OBJ-NEG-01 y OBJ-NEG-03)*.
+** **OBJ-PRJ-03 (Integración resiliente con Google Workspace):** Disponer de un conector autenticado mediante OAuth 2.0 con Google Calendar y Google Tasks que soporte selección de múltiples calendarios personales, gestión de reintentos ante fallos temporales y prevención de duplicados *(vinculado a OBJ-NEG-02 y OBJ-NEG-03)*.
+** **OBJ-PRJ-04 (Panel web privado de consulta):** Desarrollar, integrar y desplegar una interfaz web ligera de solo lectura que muestre de forma centralizada los eventos de los próximos 7 días.
+** **OBJ-PRJ-05 (Endurecimiento del entorno y controles de seguridad):** Configurar el despliegue contenedorizado aplicando principio de mínimo privilegio, separación de credenciales entre servicios y listas blancas de acceso *(vinculado a OBJ-NEG-04)*.
+** **OBJ-PRJ-06 (Plan de pruebas y validación):** Elaborar y ejecutar una batería de pruebas funcionales, de tolerancia a fallos y de control de acceso que verifique el cumplimiento de los criterios de aceptación antes del cierre *(vinculado a OBJ-NEG-01, OBJ-NEG-02, OBJ-NEG-03 y OBJ-NEG-04)*.
+** **OBJ-PRJ-07 (Despliegue operativo y documentación del proyecto):** Realizar la puesta en producción estable en el servidor privado y entregar la documentación de arquitectura, manual de despliegue/operación, guía de usuario y entregables de gestión del ciclo de vida *(vinculado a todos los OBJ-NEG)*.
+
+NOTE: En coherencia con `OBJ-NEG-02` y por acuerdo del equipo, el panel web privado de `OBJ-PRJ-04` mostrará también las listas de tareas pendientes de Google Tasks, además de los eventos de los próximos 7 días. Este alcance queda recogido en `RF-07`.
 
 * **Exclusiones explícitas del alcance:** Quedan fuera de esta contratación el soporte multiusuario o múltiples cuentas independientes de Google; el procesamiento de audio o archivos multimedia; la edición, reprogramación o eliminación de eventos y tareas existentes desde Telegram; y el desarrollo de aplicaciones móviles nativas o despliegues en servidores cloud públicos expuestos a Internet.
 
@@ -101,7 +103,7 @@ Cada requerimiento funcional queda codificado (`RF-01` a `RF-08`) para su regist
 
 * **Entidades de datos principales y volúmenes estimados:**
 ** **Usuario autorizado y configuración:** 1 único usuario final, 1 identificador de Telegram en lista blanca, credenciales OAuth 2.0 de 1 cuenta de Google y mapeo de calendarios/listas activos (menos de 10 calendarios/listas).
-** **Mensajes y cola de operaciones (SQLite):** Registro de peticiones recibidas, marca temporal, clave de idempotencia, intención detectada, estado de ejecución (`pendiente`, `completado`, `reintento`, `fallido`) y contador de reintentos. Volumen estimado según Mandato: ~15 operaciones/semana durante 40 semanas lectivas (**~600 registros/año**).
+** **Mensajes y cola de operaciones (SQLite):** Registro de peticiones recibidas, marca temporal, clave de idempotencia, intención detectada, estado de procesamiento y contador de reintentos. Volumen estimado según Mandato: ~15 operaciones/semana durante 40 semanas lectivas (**~600 registros/año**).
 ** **Eventos de agenda (Google Calendar):** Título, calendario destino, fecha/hora de inicio y fin (o indicador de día completo), descripción y enlace externo. Volumen estimado: 300–400 eventos/año gestionados a través del asistente.
 ** **Tareas pendientes (Google Tasks):** Título, lista destino, fecha de vencimiento, notas y estado de finalización. Volumen estimado: 200–300 tareas/año.
 
