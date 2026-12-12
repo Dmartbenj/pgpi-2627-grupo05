@@ -1,0 +1,32 @@
+= Acta de Reunión:  Cierre de la Fase 2 e inicio de la Fase 3
+:revdate: 2026-12-12
+:icons: font
+
+* **Fecha y Hora:** 12/12/2026 - 12:00
+* **Tipo de Reunión:** Interna de equipo 
+* **Asistentes:**  Kevin Manuel Rosello Mateo (Jefe de Proyecto), Mauricio Alexander Polanco Espino (Patrocinador), David Martínez Benjumea (Director Funcional / Cliente)
+
+== Orden del Día
+. Revisión de la definición del proyecto (RFP) y de la propuesta.
+. Presentación de la Planificación Detallada.
+. Situación de OpenProject.
+. Reparto de los informes de seguimiento y de cierre.
+
+== Acuerdos y Decisiones Tomadas
+* Damos por cerrada la Fase 2. La RFP la revisó Kevin, que ajustó las fechas a la aprobación del Mandato, y la Propuesta la revisó Mauricio. Ambas están aprobadas.
+* Kevin presenta la Planificación Detallada. Respeta los hitos H1 a H4 de la RFP, aplica la regla del 85 % sobre las 240 h del Mandato y suma un total de 4.119,50 €. David la revisará y comprobará que las horas coinciden con las de la Propuesta.
+* El servidor de OpenProject de la asignatura sigue sin dejarnos crear el proyecto (error 403). Kevin ha montado la planificación en una cuenta propia como prueba, pero el proyecto definitivo se creará en el servidor del profesor en cuanto nos dé acceso. Hasta entonces no se harán commits con referencias a paquetes de OpenProject.
+* Mientras tanto, Mauricio y David prepararán los informes de seguimiento a partir de la Planificación. Cada uno llevará un registro de las horas, las fechas y el avance de sus tareas, para cargarlo después en OpenProject junto con la comparación con la línea base.
+
+
+== Plan de Acción (Tareas Asignadas)
+[cols="3,2,2", options="header"]
+|===
+| Acción | Responsable | Fecha Límite
+| Revisar la Planificación Detallada (04) | David Martínez Benjumea | 13/12/2026
+| Volver a pedir al profesor acceso para crear el proyecto en OpenProject | Kevin Manuel Rosello Mateo | 13/12/2026
+| Redactar el Informe de Seguimiento Exitoso (05) | Mauricio Alexander Polanco Espino | 14/12/2026
+| Redactar el Informe de Seguimiento Fallido (06) | David Martínez Benjumea | 14/12/2026
+| Montar el proyecto en OpenProject y fijar la línea base | Kevin Manuel Rosello Mateo | Cuando haya acceso
+| Redactar el Informe de Cierre (07) | Kevin Manuel Rosello Mateo | 15/12/2026
+|===
