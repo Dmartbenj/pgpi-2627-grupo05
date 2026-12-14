@@ -1,72 +1,92 @@
+
 = Informe de Seguimiento del Proyecto (Escenario Exitoso)
-:author: [Jefe de Proyecto]
+:author: Mauricio Alexander Polanco Espino
 :revnumber: 1.0
 :revdate: {docdate}
 :toc:
 :sectnums:
 :icons: font
-
+ 
 [cols="1,3"]
 |===
-| **Periodo Reportado** | [Fecha inicio] a [Fecha fin] (Corte en Hito H2)
+| **Periodo Reportado** | 08/12/2026 a 19/01/2027 (Corte en Hito H2)
 | **Estado General (Semáforo)** | **VERDE** (En plazo, coste y alcance)
-| **Jefe de Proyecto** | [Nombre]
+| **Jefe de Proyecto** | Kevin Manuel Rosello Mateo
 |===
-
+ 
 == Resumen Ejecutivo del Periodo
-[Síntesis del progreso alcanzado, hitos completados con éxito y confirmación de que no existen desviaciones críticas que comprometan la entrega final.]
-
+ 
+En el periodo del 08/12/2026 al 19/01/2027, el proyecto **Asistente Personal Inteligente para la Automatización de Gestión de Agenda y Tareas (APIA)**, con código **PRJ-2026-05**, ha avanzado según la planificación. El objetivo es desarrollar un asistente personal monousuario en Telegram que, a partir de mensajes en lenguaje natural, cree eventos en Google Calendar y tareas en Google Tasks y permita consultar los compromisos del día.
+ 
+Se han completado los hitos **H1, Aprobación de especificaciones y diseño**, el 22/12/2026, y **H2, Entrega de prototipo / MVP funcional del núcleo**, el 19/01/2027. El prototipo recibe mensajes desde Telegram, interpreta las peticiones mediante IA, crea los eventos y tareas en Google Workspace y registra cada operación en SQLite con reintentos y control de duplicados. También se han completado las pruebas unitarias y de integración, incluida la simulación de fallos, sin que apareciera ningún registro duplicado.
+ 
+Durante este periodo se ha aprobado e implementado la **RFC-01**, que añade a los mensajes de confirmación el calendario o la lista de destino. El cambio ha requerido 4 horas, absorbidas en la reserva para imponderables del bloque de gestión, sin mover ningún hito ni usar la contingencia económica. También se ha resuelto la incidencia menor **ISS-01**, relacionada con la caducidad del token de autorización de Google, sin efecto en el calendario. El esfuerzo acumulado es de 137 horas frente a las 133 previstas, diferencia que corresponde a la RFC-01, y el coste se mantiene dentro del presupuesto aprobado sin usar la contingencia. No existen desviaciones críticas que comprometan la entrega final y se mantiene la previsión de alcanzar H3 el 16/02/2027 y H4 el 02/03/2027.
+ 
 == Análisis de los 6 Componentes de Seguimiento
-
+ 
+ 
 === 1. Cumplimiento de Hitos y Entregables
-* **Estado actual:** [Hitos alcanzados en fecha y entregables aceptados formalmente por el cliente.]
-* **Previsión futura:** [Proyección de cumplimiento para los próximos hitos (H3 y H4).]
-* **Acciones correctivas / preventivas:** [Ajustes menores para mantener el ritmo.]
-
+* **Estado actual:** Los hitos H1 y H2 se han completado en las fechas planificadas. En H1 se aprobaron la especificación técnica y la arquitectura, con el diseño de componentes, el modelo de datos SQLite y el contrato JSON de intenciones de la IA. En H2 se ha entregado el prototipo funcional del núcleo, con el bot de Telegram, la interpretación mediante IA, la integración con Google Calendar y Google Tasks y la persistencia en SQLite con reintentos y control de duplicados. Los entregables E1 y E2 han sido revisados y aceptados formalmente por el Director Funcional en la reunión de revisión de cada hito.
+ 
+* **Previsión futura:** H3 está previsto para el 16/02/2027 e incluye el panel web privado, la contenedorización y el endurecimiento con Docker y Tailscale y la aceptación integral en entorno de pruebas. El bloque 3 cuenta con 7 días de holgura antes de H3, lo que da margen ante cualquier imprevisto. H4 está previsto para el 02/03/2027 e incluye la puesta en producción, la entrega de la documentación final y el cierre formal del proyecto. Las tareas del bloque 4 terminan el 26/02/2027, por lo que quedan 2 días de holgura antes del hito.
+ 
+* **Acciones correctivas / preventivas:** No ha sido necesario modificar el calendario ni aplicar acciones correctivas. Como medida preventiva se ha cerrado con el Director Funcional su disponibilidad para las pruebas de aceptación del 03/02/2027 al 05/02/2027. Se mantiene el seguimiento semanal de tareas y dependencias y el control de los entregables para asegurar el cumplimiento de H3 y H4.
+ 
 [cols="1,3,2,2,2", options="header"]
 |===
 | Hito | Descripción | Fecha Planificada | Fecha Real / Prevista | Estado
-| H1 | Aprobación especificaciones | [DD/MM/AAAA] | [DD/MM/AAAA] | Completado (OK)
-| H2 | Entrega de prototipo | [DD/MM/AAAA] | [DD/MM/AAAA] | Completado (OK)
-| H3 | Pruebas en preproducción | [DD/MM/AAAA] | [DD/MM/AAAA] | En curso (En plazo)
+| H1 | Aprobación de especificaciones y diseño, E1 Especificación Técnica y Arquitectura | 22/12/2026 | 22/12/2026 | Completado (OK)
+| H2 | Entrega de prototipo / MVP funcional del núcleo, E2 Núcleo del Asistente | 19/01/2027 | 19/01/2027 | Completado (OK)
+| H3 | Aceptación integral en entorno de pruebas (UAT), E3 Panel Web Privado y Despliegue Seguro y E4 Suite y Acta de Pruebas | 16/02/2027 | 16/02/2027 | Pendiente (previsión en plazo)
+| H4 | Puesta en producción y cierre formal, E5 Paquete Documental y Cierre | 02/03/2027 | 02/03/2027 | Pendiente (previsión en plazo)
 |===
-
+ 
 === 2. Seguimiento de Actividades, Tareas y Calidad
-* **Estado actual:** [Tareas iniciadas y completadas según calendario. Resultados de pruebas unitarias e integración conformes a los estándares.]
-* **Previsión futura:** [Carga de trabajo equilibrada para el siguiente periodo.]
-* **Acciones tomadas:** [Ninguna desviación relevante; se mantiene la matriz de responsabilidades.]
-
+* **Estado actual:** Todas las tareas de los bloques 1 y 2 se han completado en las fechas previstas. En el bloque 1 se finalizaron el análisis de requisitos (1.1), el diseño de la arquitectura (1.2), el modelo de datos y las intenciones de la IA (1.3) y la preparación del entorno y las credenciales (1.4). En el bloque 2 se completaron el núcleo del bot y la lista blanca de usuarios (2.1), la interpretación de mensajes mediante IA (2.2), la integración con Google Calendar y Google Tasks (2.3), la consulta desde Telegram (2.4) y la persistencia en SQLite con reintentos y prevención de duplicados (2.5). Por último, las pruebas unitarias y de integración (2.6), realizadas entre el 15/01 y el 19/01, se han superado y la simulación de fallos de red y de errores de las APIs ha dado 0 duplicados, cumpliendo los criterios de integridad establecidos. Además, el Director Funcional probó el prototipo del núcleo y su opinión dio lugar a la RFC-01, descrita en el apartado 4.
+ 
+* **Previsión futura:** A partir del 20/01 comienza la fase 3, centrada en el panel web privado, la seguridad y la validación del sistema. La carga está repartida de forma equilibrada, con 26 h para Mauricio Alexander Polanco Espino y 30 h para David Martínez Benjumea. Mauricio se encargará del panel web privado (3.1) y de la contenedorización y el acceso por Tailscale (3.2). David preparará y ejecutará la batería de 40 frases en español con fallos simulados (3.3), las pruebas de seguridad (3.4) y las pruebas de aceptación con 20 operaciones cronometradas (3.5). Kevin Manuel Rosello Mateo seguirá con la planificación, el control y la gestión de riesgos, cambios e incidencias, y preparará el bloque 4 de puesta en producción, documentación final y cierre.
+ 
+* **Acciones tomadas:** No ha habido desviaciones relevantes en las tareas, por lo que se mantiene la matriz de responsabilidades de la planificación. Se mantienen también la revisión cruzada del trabajo antes de integrarlo y la reunión semanal de seguimiento para detectar a tiempo cualquier retraso.
+ 
+ 
 === 3. Revisión de Recursos, Esfuerzos y Presupuesto
-* **Estado actual:** [Contraste entre esfuerzo/coste presupuestado hasta la fecha y el consumo real.]
-* **Previsión futura:** [Estimación a la conclusión (EAC) dentro del presupuesto aprobado.]
-
+ 
+* **Estado actual:** A fecha de cierre de H2, el esfuerzo previsto acumulado era de 133 horas, que corresponden a las 120 horas de los bloques 1 y 2 y a las 13 horas proporcionales de las tareas de gestión 5.1, 5.2 y 5.3. El consumo real ha sido de 137 horas, lo que supone una desviación de 4 horas, un 3,0 %. Esta diferencia corresponde a la RFC-01, cuyas 4 horas se han absorbido en la reserva para imponderables de la tarea 5.4, sin afectar al resto de tareas planificadas. El coste real de personal asciende a 2.055,00 €, frente a los 1.995,00 € previstos. En licencias e infraestructura se han consumido 70,00 €, con 60,00 € de infraestructura y 10,00 € de API de IA, frente a los 72,50 € previstos, de los que 60,00 € eran de infraestructura y 12,50 € de API. El exceso total de 57,50 € queda dentro del margen de la planificación y no ha sido necesario recurrir a la contingencia económica.
+ 
+* **Previsión futura:** La estimación a la conclusión (EAC) se sitúa en 3.655,00 €, considerando 234 horas de trabajo hasta el cierre, 120,00 € de infraestructura y un consumo máximo de 25,00 € de la API de IA. Esta cifra queda 90,00 € por debajo de los costes base de 3.745,00 €, ya que se prevé no utilizar las 6 horas restantes de la reserva 5.4. La contingencia económica de 374,50 € se mantiene intacta y el coste previsto queda por debajo del presupuesto total aprobado de 4.119,50 €.
+ 
 [cols="2,2,2,2", options="header"]
 |===
 | Concepto | Presupuestado a Fecha (€) | Real Consumido (€) | Desviación (€ / %)
-| Esfuerzo Equipo Técnico | [XX.XXX €] | [XX.XXX €] | -200 € (-1,5%)
-| Licencias e Infraestructura | [X.XXX €] | [X.XXX €] | 0 € (0%)
-| **TOTAL ACUMULADO** | **[XX.XXX €]** | **[XX.XXX €]** | **-200 € (-1,2%)**
+| Esfuerzo Equipo Técnico | 1.995,00 € | 2.055,00 € | +60,00 € (+3,0%)
+| Licencias e Infraestructura | 72,50 € | 70,00 € | -2,50 € (-3,4%)
+| **TOTAL ACUMULADO** | **2.067,50 €** | **2.125,00 €** | **+57,50 € (+2,8%)**
 |===
-
+ 
+ 
 === 4. Cambios en el Alcance (Gestión de RFCs)
-* **Estado actual:** [Detalle de Solicitudes de Cambio (RFC) recibidas, evaluadas y aprobadas/rechazadas sin impacto negativo en el camino crítico.]
-
+* **Estado actual:** Durante el periodo se ha recibido y aprobado la RFC-01, que amplía el contenido de los mensajes de confirmación del bot. La propuso el Director Funcional el 08/01/2027 tras probar el prototipo, y se registró en el registro de cambios del repositorio y como paquete _Change Request_ en OpenProject. El cambio consiste en mostrar, además del enlace directo al recurso creado, el nombre del calendario de Google Calendar o de la lista de Google Tasks en la que se ha registrado el evento o la tarea. Así el usuario puede comprobar el destino de cada operación y se evitan confusiones cuando utiliza varios calendarios o listas. La solicitud fue evaluada por el Jefe de Proyecto, validada por el Director Funcional y aprobada por el Patrocinador el 11/01/2027. Mauricio la implementó entre el 12/01 y el 14/01, junto a la integración con Google (2.3), y quedó cubierta por las pruebas de la tarea 2.6. Ha requerido 4 horas, equivalentes a 60,00 €, absorbidas en la reserva para imponderables de la tarea 5.4. No ha sido necesario modificar la línea base, desplazar ningún hito ni utilizar la contingencia económica.
+ 
 [cols="1,3,1,2,2", options="header"]
 |===
 | ID RFC | Título / Descripción | Prioridad | Impacto (Tiempo/Coste) | Estado
-| RFC-01 | [Ej. Ajuste formato informe exportación] | Baja | +4h (absorbido en margen) | Aprobada e impl.
+| RFC-01 | Mostrar en los mensajes de confirmación el nombre del calendario o de la lista de tareas de destino, además del enlace al recurso creado | Baja | +4 h (60,00 €), absorbidas en la reserva 5.4, sin mover hitos ni consumir contingencia | Aprobada e implementada
 |===
-
+ 
+ 
 === 5. Seguimiento de Riesgos
-* **Estado actual:** [Riesgos materializados controlados, riesgos mitigados y archivados, y nuevos riesgos detectados.]
-* **Previsión y acciones:** [Actualización de probabilidad/impacto.]
-
+* **Estado actual:** Los riesgos del proyecto se mantienen bajo control y ninguno ha provocado retrasos en los hitos completados. El R-01, menor disponibilidad del equipo en Navidad, se ha materializado y se ha controlado. Las fiestas coincidieron con las tareas 2.1 y 2.2 del camino crítico y con la 2.5, pero el escalonado de vacaciones previsto en la planificación permitió completarlas en fecha sin usar la reserva de horas ni la holgura de la fase 3. El R-04, sobrecarga del Analista-Programador en la fase 2, se ha mitigado y se archiva, ya que la fase se cerró en fecha gracias a que las tareas 2.4 y 2.6 estaban asignadas a David. El R-05, autorización OAuth y caducidad del token de Google, dio lugar a la incidencia menor ISS-01, ya resuelta. El R-02, cambios o caídas de las APIs externas, sigue vigilado mediante los reintentos y el control de errores. El R-03, que la IA no alcance el 90 % de acierto, permanece abierto hasta completar la batería de 40 frases de la tarea 3.3. El R-06, accesos no autorizados, queda pendiente de validar en las pruebas de seguridad. El R-07, consumo de la API de IA, está controlado con un gasto de 10,00 € frente al límite de 25,00 €. El R-08, disponibilidad del usuario para las pruebas de aceptación, sigue bajo seguimiento. No se han detectado nuevos riesgos durante el periodo.
+ 
+* **Previsión y acciones:** Se actualiza la valoración de los riesgos que siguen abiertos. R-02 mantiene probabilidad media e impacto alto, y se conservan los reintentos automáticos y la supervisión de las integraciones externas. R-03 mantiene probabilidad media e impacto alto hasta tener los resultados de la batería de 40 frases. Si hiciera falta, se ajustarán las instrucciones de la IA aprovechando la holgura de la fase 3. R-05 baja de probabilidad media a baja tras resolver la ISS-01, y se mantienen las comprobaciones de renovación del token. R-06 conserva probabilidad baja e impacto alto hasta completar las pruebas de seguridad de la tarea 3.4. R-07 mantiene probabilidad baja e impacto medio, con control del gasto para no superar los 25,00 €. R-08 mantiene probabilidad baja e impacto medio, y las fechas de las pruebas de aceptación ya están reservadas con el Director Funcional del 03/02/2027 al 05/02/2027. La carga de Mauricio en la fase 3, con las tareas 3.1 y 3.2 seguidas, se revisará en la reunión semanal aunque el R-04 quede archivado.
+ 
+ 
 === 6. Actuación del Equipo y Gestión de Issues
-* **Desempeño del equipo:** [Grado de cumplimiento de roles, comunicación fluida con el cliente y retroalimentación positiva.]
-* **Lista de Issues (Acontecimientos imprevistos operativos):**
-
+* **Desempeño del equipo:** El equipo ha mantenido una buena coordinación y ha cumplido las responsabilidades asignadas durante las fases 1 y 2. Kevin Manuel Rosello Mateo, como Jefe de Proyecto y Arquitecto, ha llevado la planificación y el seguimiento de tareas, riesgos y cambios, y se ha encargado del diseño de la arquitectura (1.2), el modelo de datos e intenciones de la IA (1.3), el entorno y las credenciales (1.4) y la persistencia en SQLite (2.5). Mauricio Alexander Polanco Espino, como Patrocinador y miembro del Equipo Técnico, ha desarrollado el núcleo del bot y la lista blanca (2.1), la interpretación con IA (2.2) y la integración con Google (2.3), y ha implementado la RFC-01. David Martínez Benjumea, como Director Funcional (Cliente) y responsable de QA, se ha encargado del análisis de requisitos (1.1), la consulta desde Telegram (2.4) y las pruebas unitarias y de integración (2.6). La comunicación con el cliente ha sido directa a través de David, que ha trasladado las necesidades funcionales y ha validado los entregables. Su valoración del prototipo durante la fase 2 ha sido positiva y su única petición de mejora dio lugar a la RFC-01. El equipo se ha coordinado mediante reuniones semanales con acta, GitHub y OpenProject.
+ 
+* **Lista de Issues (Acontecimientos imprevistos operativos):** Se ha registrado una incidencia menor, la ISS-01. El 15/01/2027, al comenzar las pruebas de la tarea 2.6, la conexión con Google dejó de funcionar porque el token de renovación había caducado. La causa era que la aplicación OAuth seguía en modo de prueba, en el que Google limita estos tokens a 7 días. Kevin la resolvió ese mismo día publicando la aplicación y volviendo a autorizar la cuenta de Google, y se comprobó que la conexión con Google Calendar y Google Tasks quedaba restablecida. La resolución se hizo dentro de las horas planificadas y no afectó a las pruebas, a los hitos ni a los entregables. La incidencia está cerrada y queda vinculada al riesgo R-05.
+ 
 [cols="1,3,2,2,2", options="header"]
 |===
 | ID | Descripción del Issue | Propietario | Acción de Resolución | Estado
-| ISS-01 | [Ej. Retraso de 1 día en permisos VPN] | Arquitecto | Escalado a IT cliente y resuelto | Cerrado
+| ISS-01 | Caducidad del token de renovación de Google OAuth a los 7 días por tener la aplicación en modo de prueba, detectada el 15/01/2027 | Kevin Manuel Rosello Mateo | Publicación de la aplicación OAuth y nueva autorización de la cuenta de Google, con verificación de la conexión con Calendar y Tasks | Cerrado
 |===
