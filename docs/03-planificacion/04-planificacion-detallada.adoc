@@ -1,5 +1,5 @@
 = Planificación Detallada del Proyecto (Plan Definitivo)
-:author: [Jefe de Proyecto]
+:author: Kevin Manuel Rosello Mateo
 :revnumber: 1.0
 :revdate: {docdate}
 :toc:
@@ -8,48 +8,103 @@
 :imagesdir: ../../recursos/diagramas
 
 == Revisión de Objetivos y Alcance
-* **Objetivos específicos y medibles (Objectives Breakdown):** [Descomposición de los objetivos generales en objetivos operativos verificables.]
-* **Límites de alcance y mecanismos de control de cambios:** [Procedimiento formal mediante Solicitud de Cambio (RFC) para evitar la deriva del alcance.]
+* **Objetivos específicos y medibles (Objectives Breakdown):**
+** **OBJ-OP-01 (de OBJ-NEG-01).** Tiempo medio de registro por debajo de 15 segundos en 20 operaciones cronometradas durante las pruebas de aceptación (tarea 3.5, H3).
+** **OBJ-OP-02 (de OBJ-NEG-02).** El panel web y la consulta desde Telegram muestran todos los calendarios con permiso de escritura y todas las listas de tareas activas (tareas 2.4 y 3.1, H3).
+** **OBJ-OP-03 (de OBJ-NEG-03).** Más del 90 % de acierto en una batería de al menos 40 frases y ningún duplicado al simular fallos de las APIs externas (tareas 2.2, 2.5 y 3.3, H3).
+** **OBJ-OP-04 (de OBJ-NEG-04).** Ningún puerto abierto hacia Internet y ningún acceso no autorizado en las pruebas de seguridad (tareas 3.2 y 3.4, H3).
+** **OBJ-OP-05 (de OBJ-PRJ-07).** Sistema en producción en el servidor privado y documentación técnica y de usuario entregada antes del 02/03/2027 (H4).
+
+
+* **Límites de alcance y mecanismos de control de cambios:** El alcance son los requisitos RF-01 a RF-08 de la RFP, con las exclusiones fijadas en el Mandato. Cualquier cambio sobre ese alcance sigue este procedimiento.
+. Quien detecta la necesidad registra una Solicitud de Cambio (RFC) en el registro de cambios del repositorio y como paquete de tipo _Change Request_ en OpenProject.
+. El Jefe de Proyecto evalúa su impacto en plazo, esfuerzo y coste.
+. El Director Funcional confirma que responde a una necesidad real del cliente.
+. El Patrocinador la aprueba o la rechaza.
+. Si el cambio cabe en el 15 % de margen y no mueve ningún hito, se absorbe sin tocar la línea base. Si mueve un hito o supera el presupuesto, se replanifica y se fija una nueva línea base.
+
+Ningún cambio se implementa sin una RFC aprobada.
 
 == Plan de Hitos y Entregables
 [cols="1,3,2,3,2", options="header"]
 |===
 | ID | Hito (Estado a alcanzar) | Fecha Planificada | Condiciones de Verificación / Entregable | Dependencias
-| H1 | [Ej. Entorno de desarrollo disponible] | [DD/MM/AAAA] | Servidores operativos y accesos validados | Ninguna
-| H2 | [Ej. Especificaciones aprobadas] | [DD/MM/AAAA] | Documento de análisis firmado por cliente | H1
+| H1 | Aprobación de especificaciones y diseño | 22/12/2026 | Documento de arquitectura, modelo de datos SQLite y contrato de intenciones de la IA revisados y aprobados por el Director Funcional | Ninguna
+| H2 | Entrega de prototipo / MVP funcional del núcleo | 19/01/2027 | Bot de Telegram operativo en el entorno de pruebas con la IA, la integración con Google Calendar y Google Tasks y el control de duplicados validados | H1
+| H3 | Aceptación integral en entorno de pruebas (UAT) | 16/02/2027 | Panel web privado y endurecimiento con Docker y Tailscale terminados, y acta de pruebas superada (menos de 15 s por registro, más del 90 % de acierto y ningún acceso no autorizado) | H2
+| H4 | Puesta en producción y cierre formal | 02/03/2027 | Sistema desplegado en el servidor privado, documentación técnica y de usuario entregada y acta de aceptación final firmada | H3
 |===
 
 == Estructura de Desglose del Trabajo (WBS) y Matriz de Responsabilidades
-[Nota: Aplicar la regla de productividad máxima del 85% (15% margen para imponderables). Códigos de rol: **X**=Ejecuta, **D**=Decide en solitario, **d**=Decide conjuntamente, **P**=Gestiona/Controla progreso, **S**=Soporte, **C**=Consultado, **I**=Informado, **A**=Disponible para consejo.]
+Nota. Se aplica la regla de productividad máxima del 85 %. El Mandato fija 240 h, de las que las tareas de los bloques 1 a 4 suman 204 h (85 %) y las 36 h restantes (15 %) forman el bloque 5 de gestión, coordinación e imponderables. El esfuerzo se expresa en horas y la duración en días laborables de lunes a viernes, sin descontar festivos, con 4 h de dedicación diaria al 85 % (3,4 h útiles al día). Perfiles **JP** Jefe de Proyecto (Kevin), **CF** Consultor / Director Funcional (David), **AS** Arquitecto de Sistemas (Kevin) y **AP** Analista-Programador y QA (Mauricio en las tareas 2.1, 2.2, 2.3, 3.1 y 3.2, y David en las tareas 2.4, 2.6, 3.3, 3.4 y 3.5). Códigos de rol **X**=Ejecuta, **D**=Decide en solitario, **d**=Decide conjuntamente, **P**=Gestiona/Controla progreso, **S**=Soporte, **C**=Consultado, **I**=Informado, **A**=Disponible para consejo.
 
 [cols="1,3,1,1,1,1,1,1", options="header"]
 |===
 | WBS | Hito / Actividad / Tarea | Esfuerzo (días/h) | Duración (días) | JP | CF | AS | AP
-| **1** | **Hito 1: Análisis y Diseño** | **15** | **10** | **P** | **D** | **C** | **I**
-| 1.1 | Toma de requerimientos detallados | 8 | 5 | P | X | C | I
-| 1.2 | Diseño funcional y arquitectura | 7 | 5 | P | C | X | S
-| **2** | **Hito 2: Construcción** | **30** | **20** | **P** | **C** | **S** | **X**
+| **1** | **Hito 1: Análisis, especificación y arquitectura** | **38** | **11** | **P** | **D** | **X** | **C**
+| 1.1 | Análisis detallado de requisitos y flujos conversacionales | 14 | 5 | P | X | C | I
+| 1.2 | Diseño de la arquitectura del sistema | 10 | 3 | P | C | X | S
+| 1.3 | Modelo de datos SQLite y contrato de intenciones de la IA | 8 | 3 | P | C | X | S
+| 1.4 | Preparación del entorno y credenciales (Telegram, Google, OpenAI) | 6 | 2 | P | I | X | S
+| **2** | **Hito 2: Desarrollo e integración del núcleo** | **82** | **20** | **P** | **C** | **S** | **X**
+| 2.1 | Núcleo del bot de Telegram y lista blanca de acceso | 14 | 5 | P | I | S | X
+| 2.2 | Módulo de interpretación con IA y resolución de fechas relativas | 18 | 6 | P | C | S | X
+| 2.3 | Integración con Google Calendar y Google Tasks (OAuth 2.0) | 18 | 6 | P | I | S | X
+| 2.4 | Consulta de compromisos del día desde Telegram | 8 | 3 | P | C | S | X
+| 2.5 | Persistencia en SQLite, cola, reintentos y control de duplicados | 14 | 5 | P | I | X | S
+| 2.6 | Pruebas unitarias y de integración del núcleo | 10 | 3 | P | C | S | X
+| **3** | **Hito 3: Panel web, seguridad y pruebas (UAT)** | **56** | **20** | **P** | **C** | **S** | **X**
+| 3.1 | Panel web privado de solo lectura | 16 | 5 | P | C | S | X
+| 3.2 | Contenedorización, endurecimiento y acceso por Tailscale | 10 | 3 | P | I | S | X
+| 3.3 | Batería de pruebas funcionales y de tolerancia a fallos (40 frases) | 14 | 5 | P | C | S | X
+| 3.4 | Pruebas de seguridad y control de acceso | 6 | 2 | P | I | C | X
+| 3.5 | Pruebas de aceptación con el usuario (20 operaciones cronometradas) | 10 | 3 | P | X | S | S
+| **4** | **Hito 4: Puesta en producción, documentación y cierre** | **28** | **10** | **P** | **C** | **X** | **S**
+| 4.1 | Despliegue en producción en el servidor privado | 8 | 3 | P | I | X | S
+| 4.2 | Documentación técnica (arquitectura, despliegue y operación) | 8 | 3 | P | I | X | S
+| 4.3 | Guía de usuario y transferencia de conocimiento | 6 | 2 | P | C | S | X
+| 4.4 | Acta de aceptación final y cierre del proyecto | 6 | 2 | P | X | I | I
+| **5** | **Gestión, coordinación e imponderables (15 %)** | **36** | **61** | **X** | **C** | **C** | **C**
+| 5.1 | Planificación y control del proyecto | 10 | 61 | X | I | I | I
+| 5.2 | Reuniones de seguimiento y actas | 10 | 61 | X | C | C | C
+| 5.3 | Gestión de riesgos, cambios e incidencias | 6 | 61 | X | C | C | C
+| 5.4 | Reserva para imponderables | 10 | 61 | D | I | I | I
 |===
 
 == Secuencia, Calendario y Camino Crítico
 * **Diagrama de Gantt y Red PERT/CPM:**
 +
-// Descomentar la siguiente línea cuando se añada la imagen en recursos/diagramas/
-// image::gantt-planificacion.png[Diagrama de Gantt del Proyecto, width=800]
-* **Análisis del Camino Crítico:** [Listar la secuencia de tareas críticas cuya demora retrasa el proyecto, cuellos de botella y dependencias externas críticas.]
-* **Planificación a corto vs. largo plazo:** [Detalle exhaustivo de la primera etapa y hitos macro para las siguientes.]
+image::gantt_planificacion.jpeg[Diagrama de Gantt del Proyecto, width=800]
+
+* **Análisis del Camino Crítico:** La cadena crítica es 1.1 → 1.2 → 1.3 → H1 → 2.1 → 2.2 → 2.3 → 2.6 → H2 → 3.1 → 3.2 → 3.4 → 3.5 → H3 → 4.1 → 4.2 → 4.4 → H4.
+** Las fases 1 y 2 no tienen holgura. Cualquier retraso en el análisis o en el desarrollo del núcleo mueve directamente H1 o H2.
+** El cuello de botella está en la fase 2, donde las tareas 2.1, 2.2 y 2.3 recaen en la misma persona y suman 17 de los 20 días disponibles.
+** La fase 3 tiene 7 días de holgura antes de H3 y la fase 4 tiene 2 días antes de H4. Ese margen sirve para absorber retrasos que lleguen de la fase 2.
+** Las dependencias externas críticas son las APIs de Telegram, OpenAI y Google, y la disponibilidad del usuario para las pruebas de aceptación (tarea 3.5).
+* **Planificación a corto vs. largo plazo:** Las fases 1 y 2 están planificadas al detalle de tarea y día, porque son las inmediatas y las que no tienen margen. Las fases 3 y 4 tienen el mismo desglose, pero sus fechas se revisarán en la reunión de cierre de cada hito, aprovechando la holgura disponible si hay desviaciones.
 
 == Presupuesto Detallado (Estimación Ascendente)
-[Calculado mediante: Coste = Dedicación_Rec × Tiempo × Coste_Unitario + Costes_Sistemas + Otros_Costes]
+Calculado con la fórmula Coste = Dedicación × Tiempo × Coste unitario + Costes de sistemas + Otros costes. Todos los perfiles se valoran a la tarifa de referencia de 15,00 €/h fijada en el Mandato.
 
 [cols="2,2,1,1,2", options="header"]
 |===
 | Partida / Paquete de Trabajo | Recurso / Concepto | Dedicación | Coste Unitario | Coste Presupuestado (€)
-| Paquete 1: Análisis | Jefe Proyecto / Consultor | [XX h] | [XX €/h] | [X.XXX €]
-| Paquete 2: Desarrollo | Analista Programador | [XX h] | [XX €/h] | [X.XXX €]
-| Sistemas e Infraestructura | Licencias / Cloud | - | - | [X.XXX €]
-| Reserva de Contingencia | Riesgos identificados | - | - | [X.XXX €]
-| **TOTAL LÍNEA BASE DE COSTE** | | | | **[XX.XXX €]**
+| Paquete 1: Análisis, especificación y arquitectura | Consultor Funcional (David) | 14 h | 15,00 €/h | 210,00 €
+| | Arquitecto de Sistemas (Kevin) | 24 h | 15,00 €/h | 360,00 €
+| Paquete 2: Desarrollo e integración del núcleo | Analista-Programador (Mauricio) | 50 h | 15,00 €/h | 750,00 €
+| | Analista-Programador y QA (David) | 18 h | 15,00 €/h | 270,00 €
+| | Arquitecto de Sistemas (Kevin) | 14 h | 15,00 €/h | 210,00 €
+| Paquete 3: Panel web, seguridad y pruebas | Analista-Programador (Mauricio) | 26 h | 15,00 €/h | 390,00 €
+| | Analista-Programador y QA (David) | 30 h | 15,00 €/h | 450,00 €
+| Paquete 4: Producción, documentación y cierre | Arquitecto de Sistemas (Kevin) | 16 h | 15,00 €/h | 240,00 €
+| | Consultor Funcional (David) | 12 h | 15,00 €/h | 180,00 €
+| Paquete 5: Gestión, coordinación e imponderables | Jefe de Proyecto (Kevin) | 26 h | 15,00 €/h | 390,00 €
+| | Reserva de horas para imponderables | 10 h | 15,00 €/h | 150,00 €
+| **Subtotal personal** | | **240 h** | | **3.600,00 €**
+| Sistemas e Infraestructura | Amortización del servidor privado y consumo eléctrico | - | - | 120,00 €
+| Servicios externos | Consumo de la API de IA en desarrollo y pruebas | - | - | 25,00 €
+| Reserva de Contingencia | 10 % sobre los costes base (3.745,00 €) | - | - | 374,50 €
+| **TOTAL LÍNEA BASE DE COSTE** | | | | **4.119,50 €**
 |===
 
 == Organización, Gestión de Implicados y Gestión del Cambio
@@ -57,22 +112,50 @@
 [cols="2,1,1,1,2,3", options="header"]
 |===
 | Implicado / Colectivo | Tipo (Prim/Sec) | Influencia (A/M/B) | Impacto (A/M/B) | Posición (+/N/-) | Estrategia de Acción
-| [Ej. Dirección de Riesgos] | Primario | Alta | Alta | Entusiasta (+) | Mantener informado y validar hitos
-| [Ej. Gestores de Oficina] | Primario | Media | Alta | Opositor (-) | Formación temprana y participación en pruebas
+| Patrocinador (promotor del proyecto) | Primario | Alta | Media | Entusiasta (+) | Aprobar presupuesto, hitos y solicitudes de cambio. Informarle del avance en la reunión de cierre de cada hito.
+| Director Funcional y usuario final | Primario | Alta | Alta | Entusiasta (+) | Validar requisitos y diseño en H1, probar el prototipo en H2 y participar en las pruebas de aceptación de H3
+| Equipo técnico (Arquitecto y Analista-Programador) | Primario | Media | Alta | Entusiasta (+) | Reuniones semanales con acta, reparto equilibrado de la carga y revisión cruzada del trabajo
+| Proveedores de servicios externos (Telegram, OpenAI y Google) | Secundario | Media | Baja | Neutral (N) | Vigilar los cambios en sus APIs, límites y precios. Diseñar con reintentos para no depender de su disponibilidad
+| Profesorado de PGPI | Secundario | Alta | Baja | Neutral (N) | Mantener al día el repositorio y OpenProject, con acceso de lectura para que puedan auditar el proyecto
 |===
 
 === Plan de Gestión del Cambio (Componentes Hard y Soft)
-* **Componentes Hard:** [Modificaciones en procesos de negocio, roles, puestos de trabajo y sistemas de RRHH.]
-* **Componentes Soft:** [Identificación de patrocinador interno y "apóstoles", plan de comunicación oportuno, demostraciones tempranas con prototipos y plan de formación de usuarios.]
+* **Componentes Hard:** El cambio afecta sobre todo a la forma de trabajar del usuario y a la infraestructura, no a una organización.
+** *Procesos.* Registrar un evento o una tarea deja de hacerse abriendo Google Calendar o Google Tasks y pasa a ser un mensaje en Telegram. La consulta de la agenda se hace desde el panel web privado o pidiéndola al bot.
+** *Roles.* El usuario deja de introducir los datos a mano y pasa a revisar las confirmaciones que le devuelve el asistente.
+** *Sistemas.* Se incorpora el servidor privado con los contenedores Docker, el acceso por Tailscale, las credenciales OAuth de Google y la base de datos SQLite, con su procedimiento de copias de seguridad manuales.
+** Al ser un sistema de un solo usuario, no hay cambios de puestos de trabajo ni en sistemas de RRHH.
+* **Componentes Soft:** El riesgo principal no es la oposición, sino que el usuario vuelva a su método manual si el asistente no le da confianza.
+** *Patrocinador interno.* El promotor del proyecto respalda el cambio y aprueba cada hito.
+** *"Apóstoles".* El propio usuario final usa el prototipo desde H2 y da su opinión, de forma que el sistema se ajusta a su manera real de organizarse.
+** *Plan de comunicación.* Reuniones semanales con acta y una revisión del avance en el cierre de cada hito.
+** *Demostraciones tempranas.* Demostración del prototipo del núcleo en H2 y del panel web antes de las pruebas de aceptación de H3.
+** *Formación.* Guía rápida de usuario y una sesión práctica de transferencia de conocimiento en la tarea 4.3, para que el usuario pueda manejar el bot, el panel y las copias de seguridad por su cuenta.
 
 == Plan de Gestión de Riesgos y Contingencias
 [cols="1,3,1,1,1,3,2", options="header"]
 |===
 | ID | Descripción del Riesgo | Prob. (A/M/B) | Impacto (A/M/B) | Nivel | Medidas Preventivas y Plan de Contingencia | Responsable
-| R-01 | [Ej. Retraso en entrega de API por tercero] | Media | Alta | Rojo | Desarrollo de stubs/mocks para pruebas paralelas | Arquitecto
-| R-02 | [Ej. Resistencia de usuarios al nuevo flujo] | Alta | Media | Rojo | Sesiones de demostración con prototipo en H2 | Consultor Func.
+| R-01 | Menor disponibilidad del equipo en las fiestas de Navidad, justo en la fase 2, que no tiene holgura | Alta | Alta | Rojo | Escalonar las vacaciones del equipo para que las tareas del camino crítico (2.1, 2.2 y 2.3) no se detengan. Si aun así hay retraso, usar la reserva de horas del bloque 5 y la holgura de 7 días de la fase 3 | Jefe de Proyecto
+| R-02 | Cambios o caídas en las APIs de Telegram, OpenAI o Google | Media | Alta | Rojo | Reintentos automáticos con espera creciente, integración aislada en módulos propios y pruebas con simulaciones de las APIs | Arquitecto
+| R-03 | La IA no alcanza el 90 % de acierto exigido | Media | Alta | Rojo | Validación estricta de la respuesta, intención no_entendido para los casos dudosos y batería de frases desde la fase 2 para ajustar las instrucciones a tiempo | Analista-Programador
+| R-04 | Sobrecarga del Analista-Programador en la fase 2, donde se concentra el camino crítico | Alta | Media | Rojo | Seguimiento semanal de su avance, apoyo del Arquitecto y posibilidad de reasignar las tareas 2.4 y 2.6 | Jefe de Proyecto
+| R-05 | Fallos en la autorización OAuth o caducidad del token de Google | Media | Media | Amarillo | Flujo de autorización documentado, renovación del token y aviso en los registros ante errores de autenticación | Arquitecto
+| R-06 | Acceso no autorizado al bot o al panel, o filtración de credenciales | Baja | Alta | Amarillo | Lista blanca de usuarios, ningún puerto expuesto, credenciales en solo lectura, acceso por Tailscale y pruebas de seguridad en la tarea 3.4 | Arquitecto
+| R-07 | El consumo de la API de IA supera los 25 € previstos | Baja | Media | Verde | Límite de gasto en la cuenta de OpenAI, modelo económico y baterías de prueba acotadas | Jefe de Proyecto
+| R-08 | El usuario no está disponible en las fechas de las pruebas de aceptación | Baja | Media | Verde | Reservar las fechas con antelación y aprovechar la holgura de la fase 3 | Director Funcional
+| R-09 | Avería o corte de suministro del servidor doméstico donde se despliega el sistema | Baja | Alta | Amarillo | Copias de seguridad manuales y periódicas de la base de datos SQLite y de la configuración, con los secretos guardados con permisos restringidos, y despliegue con Docker Compose documentado (tareas 3.2 y 4.2). Si se materializa, reinstalar el sistema en otro equipo desde la última copia, volver a autorizar la cuenta de Google y registrar el nuevo equipo en Tailscale | Arquitecto
 |===
 
 == Plan de Aseguramiento de la Calidad
-* **Calidad objetiva:** [Revisiones técnicas, cobertura de pruebas, cumplimiento de estándares.]
-* **Calidad subjetiva:** [Criterios de validación con usuarios clave en cada hito para garantizar la satisfacción del cliente.]
+* **Calidad objetiva:** Se mide con criterios comprobables y fijados de antemano.
+** *Revisiones técnicas.* El diseño se revisa antes de H1 y todo el trabajo pasa por una revisión cruzada de otro miembro del equipo antes de integrarse.
+** *Pruebas.* Pruebas unitarias y de integración del núcleo (tarea 2.6), batería de al menos 40 frases con fallos simulados de las APIs (tarea 3.3) y pruebas de seguridad y control de acceso (tarea 3.4).
+** *Métricas de aceptación.* Tiempo medio de registro inferior a 15 segundos, más del 90 % de acierto, ningún duplicado, ningún puerto expuesto y ningún acceso no autorizado, tal como fija la RFP.
+** *Estándares.* Código versionado en Git, registros estructurados, principio de mínimo privilegio en contenedores y credenciales, y registro de los defectos encontrados como incidencias hasta su cierre.
+
+* **Calidad subjetiva:** El usuario valida el sistema en cada hito para asegurar que responde a lo que necesita.
+** *H1.* El Director Funcional revisa y aprueba las especificaciones y el diseño.
+** *H2.* El usuario prueba el prototipo del núcleo y da su opinión sobre cómo entiende sus mensajes.
+** *H3.* El usuario realiza las pruebas de aceptación con 20 operaciones reales y valora su experiencia con el bot y el panel web.
+** *H4.* El usuario firma el acta de aceptación final, que confirma que el sistema cumple sus expectativas.
