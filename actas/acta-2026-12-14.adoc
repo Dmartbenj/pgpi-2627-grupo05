@@ -1,0 +1,33 @@
+= Acta de Reunión: Cierre de la Fase 3 y aprobación de la Planificación Detallada
+:revdate: 2026-12-14
+:icons: font
+
+* **Fecha y Hora:** 14/12/2026 - 21:00
+* **Tipo de Reunión:** Comité de Dirección
+* **Asistentes:** Kevin Manuel Rosello Mateo (Jefe de Proyecto / Arquitecto), Mauricio Alexander Polanco Espino (Patrocinador / Equipo Técnico) y David Martínez Benjumea (Director Funcional (Cliente) / QA)
+
+== Orden del Día
+. Revisión de avance de hitos y tareas.
+. Revisión de riesgos e issues abiertos.
+. Toma de decisiones y próximos pasos.
+
+== Acuerdos y Decisiones Tomadas
+* Después de la revisión de Mauricio, en la que se añadió el riesgo R-09 sobre la dependencia del servidor y se dejó claro qué tareas lleva cada uno dentro del perfil de Analista-Programador, el equipo da por buena la Planificación Detallada, que se integra en la rama principal del repositorio el 14/12/2026 a las 21:13.
+* Con esa aprobación queda fijada la línea base del proyecto, que son 240 h de esfuerzo, un coste total de 4.119,50 € y los hitos H1 el 22/12/2026, H2 el 19/01/2027, H3 el 16/02/2027 y H4 el 02/03/2027, de modo que a partir de hoy cualquier cambio en el alcance, el plazo o el coste tendrá que pasar por una RFC aprobada.
+* La línea base ya está recogida en OpenProject con los paquetes de trabajo, sus dependencias, el presupuesto y la vista "Planificación APIA", y las desviaciones se medirán siempre comparando con el momento de esta aprobación.
+* Además se acuerda hacer una copia del proyecto en OpenProject (pgpi-2627-grupo05-crisis) para poder seguir en paralelo el escenario de desviación crítica partiendo de la misma línea base.
+* Cada uno apuntará en OpenProject las horas reales de sus tareas con su propia cuenta, para que el seguimiento refleje lo que de verdad dedica cada miembro.
+* Al repasar los riesgos, el que más preocupa ahora mismo es el R-01, porque las fiestas de Navidad caen en plena fase 2, así que se acuerda escalonar las vacaciones para que las tareas 2.1, 2.2 y 2.3 no se paren. Por ahora no hay ningún issue abierto.
+* Con todo esto se cierra la fase de planificación y el proyecto entra en la de ejecución y seguimiento, en la que Mauricio se encargará del Seguimiento exitoso, David del Seguimiento fallido y Kevin del registro de cambios e issues.
+
+== Plan de Acción (Tareas Asignadas)
+[cols="3,2,2", options="header"]
+|===
+| Acción | Responsable | Fecha Límite
+| Crear la copia del proyecto en OpenProject para el escenario de crisis | David Martínez Benjumea | 14/12/2026
+| Registrar en OpenProject las horas reales de las tareas asignadas | Todo el equipo | 02/03/2027
+| Revisar el avance hacia H1 y el estado del R-01 en la próxima reunión | Kevin Manuel Rosello Mateo | 22/12/2026
+| Redactar el Seguimiento exitoso con corte en H2 | Mauricio Alexander Polanco Espino | 19/01/2027
+| Redactar el Seguimiento fallido con corte en H3 | David Martínez Benjumea | 16/02/2027
+| Mantener el registro de cambios e issues de los dos escenarios | Kevin Manuel Rosello Mateo | 16/02/2027
+|===
