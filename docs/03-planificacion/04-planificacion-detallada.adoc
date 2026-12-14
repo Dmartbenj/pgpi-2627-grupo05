@@ -36,7 +36,7 @@ Ningún cambio se implementa sin una RFC aprobada.
 |===
 
 == Estructura de Desglose del Trabajo (WBS) y Matriz de Responsabilidades
-Nota. Se aplica la regla de productividad máxima del 85 %. El Mandato fija 240 h, de las que las tareas de los bloques 1 a 4 suman 204 h (85 %) y las 36 h restantes (15 %) forman el bloque 5 de gestión, coordinación e imponderables. El esfuerzo se expresa en horas y la duración en días laborables de lunes a viernes, sin descontar festivos, con 4 h de dedicación diaria al 85 % (3,4 h útiles al día). Perfiles **JP** Jefe de Proyecto (Kevin), **CF** Consultor / Director Funcional (David), **AS** Arquitecto de Sistemas (Kevin) y **AP** Analista-Programador y QA (Mauricio en desarrollo, David en pruebas). Códigos de rol **X**=Ejecuta, **D**=Decide en solitario, **d**=Decide conjuntamente, **P**=Gestiona/Controla progreso, **S**=Soporte, **C**=Consultado, **I**=Informado, **A**=Disponible para consejo.
+Nota. Se aplica la regla de productividad máxima del 85 %. El Mandato fija 240 h, de las que las tareas de los bloques 1 a 4 suman 204 h (85 %) y las 36 h restantes (15 %) forman el bloque 5 de gestión, coordinación e imponderables. El esfuerzo se expresa en horas y la duración en días laborables de lunes a viernes, sin descontar festivos, con 4 h de dedicación diaria al 85 % (3,4 h útiles al día). Perfiles **JP** Jefe de Proyecto (Kevin), **CF** Consultor / Director Funcional (David), **AS** Arquitecto de Sistemas (Kevin) y **AP** Analista-Programador y QA (Mauricio en las tareas 2.1,2.2,2.3,3.1 y 3.1 y David en las tareas 2.4, 2.6, 3.3, 3.4 y 3.5). Códigos de rol **X**=Ejecuta, **D**=Decide en solitario, **d**=Decide conjuntamente, **P**=Gestiona/Controla progreso, **S**=Soporte, **C**=Consultado, **I**=Informado, **A**=Disponible para consejo.
 
 [cols="1,3,1,1,1,1,1,1", options="header"]
 |===
@@ -74,8 +74,8 @@ Nota. Se aplica la regla de productividad máxima del 85 %. El Mandato fija 240 
 == Secuencia, Calendario y Camino Crítico
 * **Diagrama de Gantt y Red PERT/CPM:**
 +
-
 image::gantt_planificacion.jpeg[Diagrama de Gantt del Proyecto, width=800]
+
 * **Análisis del Camino Crítico:**  La cadena crítica es 1.1 → 1.2 → 1.3 → H1 → 2.1 → 2.2 → 2.3 → 2.6 → H2 → 3.1 → 3.2 → 3.4 → 3.5 → H3 → 4.1 → 4.2 → 4.4 → H4.
 ** Las fases 1 y 2 no tienen holgura. Cualquier retraso en el análisis o en el desarrollo del núcleo mueve directamente H1 o H2.
 ** El cuello de botella está en la fase 2, donde las tareas 2.1, 2.2 y 2.3 recaen en la misma persona y suman 17 de los 20 días disponibles.
@@ -144,6 +144,8 @@ Calculado con la fórmula Coste = Dedicación × Tiempo × Coste unitario + Cost
 | R-06 | Acceso no autorizado al bot o al panel, o filtración de credenciales | Baja | Alta | Amarillo | Lista blanca de usuarios, ningún puerto expuesto, credenciales en solo lectura, acceso por Tailscale y pruebas de seguridad en la tarea 3.4 | Arquitecto
 | R-07 | El consumo de la API de IA supera los 25 € previstos | Baja | Media | Verde | Límite de gasto en la cuenta de OpenAI, modelo económico y baterías de prueba acotadas | Jefe de Proyecto
 | R-08 | El usuario no está disponible en las fechas de las pruebas de aceptación | Baja | Media | Verde | Reservar las fechas con antelación y aprovechar la holgura de la fase 3 | Director Funcional
+
+| R-09 | Avería o corte de suministro del servidor doméstico donde se despliega el sistema | Baja | Alta | Amarillo | Copias de seguridad manuales y periódicas de la base de datos SQLite y de la configuración, con los secretos guardados con permisos restringidos, y despliegue con Docker Compose documentado (tareas 3.2 y 4.2). Si se materializa, reinstalar el sistema en otro equipo desde la última copia, volver a autorizar la cuenta de Google y registrar el nuevo equipo en Tailscale | Arquitecto
 |===
 
 == Plan de Aseguramiento de la Calidad
