@@ -1,0 +1,32 @@
+= Acta de Reunión: Cierre de la Fase 4 y aprobación de los informes de seguimiento
+:revdate: 2026-12-15
+:icons: font
+
+* **Fecha y Hora:** 15/12/2026 - 14:00
+* **Tipo de Reunión:** Comité de Dirección
+* **Asistentes:** Kevin Manuel Rosello Mateo (Jefe de Proyecto / Arquitecto), Mauricio Alexander Polanco Espino (Patrocinador / Equipo Técnico) y David Martínez Benjumea (Director Funcional (Cliente) / QA)
+
+== Orden del Día
+. Revisión de avance de hitos y tareas.
+. Revisión de riesgos e issues abiertos.
+. Toma de decisiones y próximos pasos.
+
+== Acuerdos y Decisiones Tomadas
+* Mauricio presenta el Seguimiento exitoso con corte en H2, donde H1 y H2 se cumplen en fecha y solo se han gastado 4 h más de lo previsto por la RFC-01, que sale de la reserva para imponderables, mientras que el problema del token de Google (ISS-01) se resolvió el mismo día. El equipo está de acuerdo y se da por aprobado.
+* David presenta el Seguimiento fallido con corte en H3, en el que H2 llega diez días tarde, H3 se queda bloqueado porque la IA no llega al acierto exigido y el gasto ya supera el presupuesto en 318,50 €, así que propone cerrar el proyecto conservando el bot entregado en H2. También se aprueba.
+* Antes de aprobarlos se comprueba que cada informe cuadra con su proyecto de OpenProject, el principal con 137 h y 2.055,00 € y la copia de crisis con 286 h y 4.290,00 €, y que al compararlos con la línea base se ven las mismas desviaciones que cuenta cada informe. Se guardan capturas de todo como prueba.
+* Kevin enseña el registro de cambios e issues, que junta en un solo sitio las RFC y los issues de los dos escenarios indicando de cuál viene cada uno, y se integra en la rama principal el 15/12/2026 a las 14:47.
+* Se decide que el informe de cierre cuente los dos finales, el cierre normal del escenario exitoso y el cierre anticipado que propone el de crisis.
+* Hasta entonces nadie toca ninguno de los dos proyectos de OpenProject, para que sigan mostrando lo que dice cada informe.
+* Con esto se da por cerrada la fase de seguimiento y empieza la de cierre, que lleva Kevin con la revisión de Mauricio y David.
+
+== Plan de Acción (Tareas Asignadas)
+[cols="3,2,2", options="header"]
+|===
+| Acción | Responsable | Fecha Límite
+| Guardar las capturas de horas y presupuesto de los dos proyectos de OpenProject | Kevin Manuel Rosello Mateo | 15/12/2026
+| Redactar el informe de cierre con el cierre ordinario y el cierre abrupto | Kevin Manuel Rosello Mateo | 02/03/2027
+| Completar en OpenProject el cierre del proyecto principal y el cierre abrupto de la copia de crisis | Kevin Manuel Rosello Mateo | 02/03/2027
+| Revisar el informe de cierre | Mauricio Alexander Polanco Espino y David Martínez Benjumea | 02/03/2027
+| Redactar el acta final de cierre del proyecto | Kevin Manuel Rosello Mateo | 02/03/2027
+|===
