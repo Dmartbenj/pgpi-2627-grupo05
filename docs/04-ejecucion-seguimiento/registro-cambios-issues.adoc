@@ -6,12 +6,15 @@
 [cols="1,3,1,2,2,2,1", options="header"]
 |===
 | Ref. | Título y Descripción | Urgencia / Prioridad | Solicitante y Fecha | Impacto (Tiempo / Esfuerzo / Coste) | Autorizador y Fecha | Estado
-| RFC-01 | [Descripción] | Media | [Nombre - Fecha] | [+8h / +400€] | [Patrocinador - Fecha] | Aprobado
+| RFC-01 | Nombre del calendario o lista de destino en la confirmación, para que el bot muestre, además del enlace al recurso creado, el calendario de Google Calendar o la lista de Google Tasks donde se ha registrado. Surge en el escenario exitoso después de que el usuario probara el prototipo del núcleo. | Baja | David Martínez Benjumea (Director Funcional) - 08/01/2027 | +4 h / 60,00 €, que se absorben en la reserva para imponderables (5.4) sin mover ningún hito ni tocar la contingencia | Mauricio Alexander Polanco Espino (Patrocinador) - 11/01/2027 | Aprobado e implementado
+| RFC-02 | Edición de tareas desde el panel web, de forma que el usuario pueda marcarlas como completadas desde un panel que se diseñó de solo lectura. Surge en el escenario de desviación crítica y se aprueba sin evaluar todo su impacto, aunque contradice la exclusión del Mandato y obliga a dar permisos de escritura al token de Google en contra del requisito RF-08. | Media | David Martínez Benjumea (Director Funcional) - 21/01/2027 | Se estimó en +6 h / 90,00 €, pero el coste real ha sido de +14 h / 210,00 € y ha agotado la reserva para imponderables (5.4) | Mauricio Alexander Polanco Espino (Patrocinador) - 22/01/2027 | Implementado, con propuesta de retirada
 |===
 
 == Lista de Issues (Acontecimientos Imprevistos)
 [cols="1,3,2,1,2,3,2,1", options="header"]
 |===
 | ID | Descripción del Tema | Fecha Identif. | Impacto | Propietario | Acciones para Resolverlo | Fecha Límite | Estatus
-| ISS-01 | [Descripción] | [Fecha] | Medio | [Nombre] | [Acción] | [Fecha] | Cerrado
+| ISS-01 | El token de renovación de Google OAuth caduca a los 7 días porque la aplicación seguía en modo de prueba, algo que se detecta en el escenario exitoso al empezar las pruebas del núcleo (2.6). | 15/01/2027 | Bajo | Kevin Manuel Rosello Mateo (Arquitecto) | Se publica la aplicación OAuth y se vuelve a autorizar la cuenta de Google, comprobando después que la conexión con Calendar y Tasks funciona | 15/01/2027 | Cerrado
+| ISS-02 | En el escenario de desviación crítica, durante las pruebas de la fase 3, el token OAuth de Google caduca cada pocos días porque el proyecto de Google sigue en modo de pruebas, y la integración se corta hasta que se vuelve a autorizar. | 08/02/2027 | Alto | Kevin Manuel Rosello Mateo (Arquitecto) | Mientras tanto se reautoriza a mano cada vez que caduca, y la solución definitiva pasa por publicar la aplicación OAuth para que el token deje de caducar | Pendiente de la decisión del Comité de Dirección | Abierto (mitigado)
+| ISS-03 | En el escenario de desviación crítica la IA solo acierta el 78 % de la batería de 40 frases, lejos del 90 % exigido, sobre todo con fechas relativas y horas ambiguas, y eso bloquea las pruebas de aceptación y el hito H3. | 10/02/2027 | Crítico | David Martínez Benjumea (Analista-Programador y QA) | Hay que ajustar las instrucciones y la validación de la IA, ampliar las pruebas con frases reales y repetir la batería completa antes de volver a convocar las pruebas de aceptación | Pendiente de la decisión del Comité de Dirección | Abierto (crítico)
 |===
