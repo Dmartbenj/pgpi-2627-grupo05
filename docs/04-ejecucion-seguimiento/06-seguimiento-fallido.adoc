@@ -1,5 +1,5 @@
 = Informe de Seguimiento del Proyecto (Escenario Fallido / Desviación Crítica)
-:author: [Jefe de Proyecto]
+:author: David Martínez Benjumea
 :revnumber: 1.0
 :revdate: {docdate}
 :toc:
@@ -8,63 +8,77 @@
 
 [cols="1,3"]
 |===
-| **Periodo Reportado** | [Fecha inicio] a [Fecha fin] (Corte en Hito H3)
+| **Periodo Reportado** | 08/12/2026 a 16/02/2027 (Corte en Hito H3)
 | **Estado General (Semáforo)** | **ROJO** (Desviación crítica en plazo, coste y alcance)
-| **Jefe de Proyecto** | [Nombre]
+| **Jefe de Proyecto** | Kevin Manuel Rosello Mateo
 |===
 
 == Resumen Ejecutivo de la Crisis
-[Exposición honesta y realista (evitando el exceso de optimismo) de los motivos por los que el proyecto ha entrado en desviación crítica: falta de involucración de usuarios clave, cambios continuos sin control, infraestimación del camino crítico o fallos técnicos graves.]
+El proyecto llega a la fecha prevista para H3 sin haberlo alcanzado y con el presupuesto total ya superado. La fase de análisis se cumplió en plazo, pero la fase 2 acumuló diez días de retraso por la menor disponibilidad del equipo en Navidad y porque el módulo de interpretación con IA necesitó mucho más trabajo del estimado. Ese retraso se comió la holgura de la fase 3.
+
+En las pruebas de la fase 3 aparecieron tarde dos problemas graves. La IA solo acierta el 78 % de las frases de prueba, lejos del 90 % exigido, y el token de Google caduca cada pocos días y corta la integración. A esto se sumó una solicitud de cambio aprobada sin medir bien su impacto, que añadió trabajo y contradice el alcance del Mandato.
+
+Hoy se han consumido 286 h frente a las 198 previstas a esta fecha y el gasto real supera en 318,50 € el presupuesto total aprobado. De seguir así, la entrega final se retrasaría unas cinco semanas y el coste final rondaría los 5.400 €.
 
 == Análisis de los 6 Componentes de Seguimiento (Desviaciones)
 
 === 1. Incumplimiento de Hitos y Entregables
-* **Estado actual:** [Retraso acumulado en el camino crítico. Hito H3 no superado por fallos graves en pruebas de integración.]
-* **Previsión futura:** [De mantenerse la tendencia actual, la entrega final se retrasará X semanas.]
-* **Acciones correctivas propuestas:** [Replanificación urgente, paralelización de tareas o recorte de alcance no esencial.]
+* **Estado actual:** H1 se cumplió en fecha. H2 se alcanzó el 02/02/2027, diez días tarde, y H3 no se ha superado porque las pruebas de aceptación no pueden empezar mientras la IA no llegue al nivel de acierto exigido (ISS-03).
+* **Previsión futura:** Si se mantiene la tendencia actual, H3 pasaría al 23/03/2027 y la entrega final (H4) al 06/04/2027, cinco semanas después de lo planificado.
+* **Acciones correctivas propuestas:** Congelar cualquier desarrollo nuevo y retirar la RFC-02, dedicar el equipo a estabilizar la IA y la autenticación con Google, y replanificar las fases 3 y 4 con fechas realistas.
 
 [cols="1,3,2,2,2", options="header"]
 |===
 | Hito | Descripción | Fecha Planificada | Fecha Real / Prevista | Desviación
-| H2 | Entrega de prototipo | [DD/MM/AAAA] | [DD/MM/AAAA] (+10d) | Retrasado
-| H3 | Pruebas en preproducción | [DD/MM/AAAA] | [DD/MM/AAAA] (+25d) | Crítico (Bloqueado)
+| H1 | Aprobación de especificaciones y diseño | 22/12/2026 | 22/12/2026 | En plazo
+| H2 | Entrega de prototipo / MVP funcional del núcleo | 19/01/2027 | 02/02/2027 (+10d) | Retrasado
+| H3 | Aceptación integral en entorno de pruebas (UAT) | 16/02/2027 | 23/03/2027 (+25d) | Crítico (Bloqueado)
+| H4 | Puesta en producción y cierre formal | 02/03/2027 | 06/04/2027 (+25d) | En riesgo
 |===
 
 === 2. Seguimiento de Actividades y Problemas de Calidad
-* **Estado actual:** [Alta tasa de defectos detectados tardíamente en fase de pruebas (multiplicando el coste de resolución según curva de Boehm), rotación de personal y baja productividad.]
-* **Acciones correctivas:** [Detener nuevos desarrollos, asignar recursos senior a estabilización y reforzar pruebas.]
+* **Estado actual:** Los defectos más graves se han detectado en la batería de pruebas de la fase 3 (tarea 3.3) y no en las pruebas del núcleo (tarea 2.6), que se hicieron con simulaciones y no cubrieron bien las fechas relativas ni las horas ambiguas. Corregirlos ahora cuesta mucho más que si se hubieran encontrado antes, y obliga a rehacer parte del módulo de IA y de la integración con Google. La tarea 3.4 de pruebas de seguridad y la 3.5 de pruebas de aceptación siguen sin empezar.
+* **Acciones correctivas:** Detener los desarrollos nuevos, concentrar al Analista-Programador y al Arquitecto en estabilizar la IA y la autenticación, ampliar las pruebas del núcleo con frases reales y repetir la batería completa antes de volver a convocar las pruebas de aceptación.
 
 === 3. Desviación Presupuestaria y Consumo de Recursos
-* **Estado actual:** [Sobrecoste por retrabajo y horas extra no planificadas.]
-* **Previsión futura:** [Agotamiento total del presupuesto antes de alcanzar el Hito H4.]
+* **Estado actual:** El sobrecoste viene sobre todo del retrabajo en las tareas del camino crítico (2.2, 2.3 y 3.3), de las horas añadidas por la RFC-02 y de las reuniones extra de seguimiento. La reserva de 10 h para imponderables y la contingencia de 374,50 € ya están consumidas, y el gasto real supera en 318,50 € el presupuesto total de 4.119,50 €.
+* **Previsión futura:** La estimación a la conclusión es de unos 5.400 €, un 31 % por encima del presupuesto aprobado. No queda presupuesto para terminar la fase 3 ni para la fase 4.
 
 [cols="2,2,2,2", options="header"]
 |===
 | Concepto | Presupuestado a Fecha (€) | Real Consumido (€) | Desviación (€ / %)
-| Esfuerzo Equipo Técnico | [XX.XXX €] | [XX.XXX €] | +14.500 € (+42%)
-| Infraestructura / Contingencia | [X.XXX €] | [X.XXX €] | +3.000 € (+100%)
-| **TOTAL ACUMULADO** | **[XX.XXX €]** | **[XX.XXX €]** | **+17.500 € (+48%)**
+| Esfuerzo Equipo Técnico (198 h previstas, 286 h reales) | 2.970,00 € | 4.290,00 € | +1.320,00 € (+44,4 %)
+| Infraestructura y servicios externos | 120,00 € | 148,00 € | +28,00 € (+23,3 %)
+| **TOTAL ACUMULADO** | **3.090,00 €** | **4.438,00 €** | **+1.348,00 € (+43,6 %)**
 |===
 
 === 4. Descontrol / Cambios en el Alcance
-* **Estado actual:** [Impacto de solicitudes de cambio (RFC) mal dimensionadas o cambios en los requisitos de negocio del cliente a mitad de ejecución.]
+* **Estado actual:** El 21/01/2027 el Director Funcional pidió que el panel web permitiera marcar tareas como completadas (RFC-02). Se aprobó al día siguiente con una estimación de 6 h y sin una evaluación completa, a pesar de que el Mandato deja fuera la edición desde el sistema y de que el panel se diseñó de solo lectura. El cambio ha costado 14 h y obliga a dar permisos de escritura al token de Google que usa el panel, lo que va en contra del requisito de seguridad RF-08 y abre trabajo extra de revisión.
 
 === 5. Materialización de Riesgos
-* **Riesgos materializados:** [Riesgos que han pasado a ser problemas reales (ej. marcha del patrocinador interno, oposición activa de usuarios clave, inmadurez tecnológica).]
-* **Nuevos riesgos críticos:** [Riesgo de pérdida de ventana de mercado (time-to-market) o inviabilidad económica.]
+* **Riesgos materializados:** Se han convertido en problemas reales cinco de los riesgos previstos.
+** *R-01 (Navidad).* La disponibilidad del equipo bajó entre el 24/12 y el 06/01, justo en la fase 2, que no tenía holgura.
+** *R-03 (acierto de la IA).* La IA acierta el 78 % de las frases de prueba frente al 90 % exigido (ISS-03).
+** *R-04 (sobrecarga del Analista-Programador).* Las tareas 2.1, 2.2 y 2.3 se acumularon en la misma persona y el retrabajo alargó la fase 2.
+** *R-05 (OAuth de Google).* El token caduca cada pocos días y corta la integración con Google (ISS-02).
+** *R-07 (coste de la API de IA).* Las baterías de prueba repetidas han elevado el gasto de la API a 48 €, casi el doble de lo previsto.
+* **Nuevos riesgos críticos:** Inviabilidad económica, porque el coste final superaría con mucho el valor que el proyecto aporta a un único usuario, y pérdida de confianza del usuario, que podría volver a su método manual si el asistente sigue fallando.
 
 === 6. Actuación del Equipo e Issues Bloqueantes
-* **Situación del equipo:** [Desmotivación, conflictos internos o falta de disponibilidad de interlocutores del cliente.]
+* **Situación del equipo:** El equipo arrastra cansancio por las horas extra y el retrabajo, y la carga ha caído de forma desigual sobre el Analista-Programador. Durante las fiestas la comunicación con el usuario para validar cambios fue más lenta de lo habitual.
 * **Issues críticos abiertos:**
 
 [cols="1,3,2,2,2", options="header"]
 |===
 | ID | Descripción del Issue | Propietario | Impacto | Estado
-| ISS-08 | [Ej. Incompatibilidad grave con BD heredada] | Arquitecto | Bloquea pruebas H3 | Abierto (Crítico)
+| ISS-02 | El token OAuth de Google caduca cada pocos días porque el proyecto de Google sigue en modo de pruebas, y la integración deja de funcionar hasta volver a autorizarla | Arquitecto | Corta la integración con Google y retrasa las pruebas de la fase 3 | Abierto (mitigado con reautorización manual)
+| ISS-03 | La IA solo acierta el 78 % de la batería de 40 frases, por debajo del 90 % exigido, sobre todo con fechas relativas y horas ambiguas | Analista-Programador | Bloquea las pruebas de aceptación y el hito H3 | Abierto (Crítico)
 |===
 
 == Propuesta de Decisión al Comité de Dirección (Replanificación vs. Cierre Abrupto)
-[Evaluación objetiva para evitar mantener un proyecto agotado por "fe ciega":]
+Con los datos actuales, seguir adelante sin tomar una decisión solo aumentaría la pérdida. Se plantean dos opciones.
 
-* **Opción A (Plan de Rescate / Replanificación):** [Ampliación de presupuesto en X € y plazo en X semanas, reduciendo alcance secundario.]
-* **Opción B (Activación del Plan de Salida / Cierre Abrupto):** [Recomendada si los beneficios esperados ya no justifican la inversión adicional o el proyecto ha perdido encaje estratégico.]
+* **Opción A (Plan de Rescate / Replanificación):** Ampliar el presupuesto en unos 1.300 € y el plazo en cinco semanas (H4 el 06/04/2027), retirando la RFC-02 y dejando el panel web solo con la consulta de eventos de los próximos 7 días, tal como recogía el Mandato.
+* **Opción B (Activación del Plan de Salida / Cierre Abrupto):** Cerrar el proyecto de forma ordenada y conservar el núcleo ya entregado en H2, es decir, el bot de Telegram con la creación de eventos y tareas, que ya cubre la mayor parte del valor para el usuario. El panel web y el resto de la fase 3 quedarían fuera.
+
+Se recomienda la *Opción B*. El proyecto es para un solo usuario y su beneficio económico estimado es de 87,50 € al año, así que una inversión adicional de 1.300 € no se justifica. Conservar el núcleo permite aprovechar casi todo el trabajo hecho sin seguir aumentando el sobrecoste.
