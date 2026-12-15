@@ -43,7 +43,7 @@
 ** *Qué debe evitarse en futuros proyectos:* Dejar la aplicación de Google en modo de prueba, porque por eso caducó el token justo al empezar las pruebas (ISS-01), y que las tres tareas seguidas del camino crítico recaigan en la misma persona, ya que esta vez salió bien pero si esa persona se hubiera retrasado no habría habido margen.
 
 === 3. Etapa 3: Plan de Seguimiento Post-Implantación (3-6 meses)
-Para saber si el proyecto ha servido de verdad, a los 3 y a los 6 meses del cierre se mirarán estos indicadores.
+Para saber si el proyecto ha servido de verdad, a los 3 y a los 6 meses del cierre se mirarán estos indicadores, y de revisarlos junto al usuario se encarga David como Director Funcional.
 
 * **Resultados de Negocio:** Medir cuánto se tarda realmente en registrar algo comparado con los 50 segundos que costaba a mano, para ver si se confirman los 35 segundos de ahorro por operación y los 87,50 € al año que estimaba el Mandato, y ponerlo al lado de lo que cueste de verdad mantenerlo.
 * **Resultados Operativos:** Cuántos eventos y tareas se crean ya desde el bot, cuántos se siguen haciendo a mano y cuántas veces el bot contesta que no ha entendido la petición.
