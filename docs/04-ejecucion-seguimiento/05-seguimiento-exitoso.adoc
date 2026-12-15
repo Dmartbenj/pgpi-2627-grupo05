@@ -1,4 +1,3 @@
-
 = Informe de Seguimiento del Proyecto (Escenario Exitoso)
 :author: Mauricio Alexander Polanco Espino
 :revnumber: 1.0
@@ -65,7 +64,7 @@ Durante este periodo se ha aprobado e implementado la **RFC-01**, que añade a l
  
  
 === 4. Cambios en el Alcance (Gestión de RFCs)
-* **Estado actual:** Durante el periodo se ha recibido y aprobado la RFC-01, que amplía el contenido de los mensajes de confirmación del bot. La propuso el Director Funcional el 08/01/2027 tras probar el prototipo, y se registró en el registro de cambios del repositorio y como paquete _Change Request_ en OpenProject. El cambio consiste en mostrar, además del enlace directo al recurso creado, el nombre del calendario de Google Calendar o de la lista de Google Tasks en la que se ha registrado el evento o la tarea. Así el usuario puede comprobar el destino de cada operación y se evitan confusiones cuando utiliza varios calendarios o listas. La solicitud fue evaluada por el Jefe de Proyecto, validada por el Director Funcional y aprobada por el Patrocinador el 11/01/2027. Mauricio la implementó entre el 12/01 y el 14/01, junto a la integración con Google (2.3), y quedó cubierta por las pruebas de la tarea 2.6. Ha requerido 4 horas, equivalentes a 60,00 €, absorbidas en la reserva para imponderables de la tarea 5.4. No ha sido necesario modificar la línea base, desplazar ningún hito ni utilizar la contingencia económica.
+* **Estado actual:** Durante el periodo se ha recibido y aprobado la RFC-01, que amplía el contenido de los mensajes de confirmación del bot. La propuso el Director Funcional el 08/01/2027 tras probar el prototipo, y se registró en el registro de cambios del repositorio y como paquete de trabajo en OpenProject, dentro de la reserva para imponderables (5.4). El cambio consiste en mostrar, además del enlace directo al recurso creado, el nombre del calendario de Google Calendar o de la lista de Google Tasks en la que se ha registrado el evento o la tarea. Así el usuario puede comprobar el destino de cada operación y se evitan confusiones cuando utiliza varios calendarios o listas. La solicitud fue evaluada por el Jefe de Proyecto, validada por el Director Funcional y aprobada por el Patrocinador el 11/01/2027. Mauricio la implementó entre el 12/01 y el 14/01, junto a la integración con Google (2.3), y quedó cubierta por las pruebas de la tarea 2.6. Ha requerido 4 horas, equivalentes a 60,00 €, absorbidas en la reserva para imponderables de la tarea 5.4. No ha sido necesario modificar la línea base, desplazar ningún hito ni utilizar la contingencia económica.
  
 [cols="1,3,1,2,2", options="header"]
 |===
