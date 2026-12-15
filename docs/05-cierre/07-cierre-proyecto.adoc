@@ -1,5 +1,5 @@
-= Informe de Cierre del Proyecto: [Nombre del Proyecto]
-:author: [Jefe de Proyecto]
+= Informe de Cierre del Proyecto: Asistente Personal Inteligente para la Automatización de Gestión de Agenda y Tareas (APIA)
+:author: Kevin Manuel Rosello Mateo
 :revnumber: 1.0
 :revdate: {docdate}
 :toc:
@@ -10,59 +10,61 @@
 
 === 1. Etapa 1: Entrega y Aceptación Formal
 ==== Verificación de Finalización y Pruebas
-* **Resumen de pruebas ejecutadas:** [Confirmación de superación de pruebas funcionales, de rendimiento, carga y aceptación con usuarios (UAT).]
-* **Acta de aceptación de entregables:** [Listado de todos los productos entregados y firmados por el cliente.]
+* **Resumen de pruebas ejecutadas:** Todas las pruebas previstas se han superado, empezando por las del núcleo (2.6), que ya salieron bien en H2 sin ningún duplicado aunque se forzaran fallos en las APIs. Ya en la fase 3 la IA acertó 37 de las 40 frases de la batería (3.3), lo que da un 92,5 %, y tampoco aparecieron duplicados al tirar abajo Telegram, OpenAI o Google a propósito, mientras que en las pruebas de seguridad (3.4) se comprobó que no queda ningún puerto abierto a Internet y que nadie aparte del usuario puede entrar al bot ni al panel. Para terminar, en las pruebas de aceptación (3.5) el usuario metió 20 operaciones reales y tardó de media 9 segundos en cada una, bastante por debajo de los 15 que pedía la RFP. Pruebas de carga no se han hecho porque el sistema lo usa una sola persona y la RFP no las pedía.
+* **Acta de aceptación de entregables:** El 26/02/2027 el Director Funcional firmó el acta de aceptación final (4.4), con la que da por recibidos los cinco entregables del proyecto, que son la Especificación Técnica y Arquitectura (E1), el Núcleo del Asistente (E2), el Panel Web Privado y Despliegue Seguro (E3), la Suite y Acta de Pruebas (E4) y el Paquete Documental y Cierre (E5), de modo que H4 se alcanzó el 02/03/2027, justo en la fecha que marcaba el plan.
 
 ==== Índice de Documentación Entregada
-* **Documentación del Diseño del Sistema:** [Especificaciones, lógica de desarrollo, diagramas de arquitectura, juegos de pruebas y procedimientos manuales.]
-* **Documentación de Operaciones del Sistema:** [Requisitos de ejecución, secuencia de procesos, tiempos y distribución de resultados.]
-* **Documentación de Usuarios:** [Guías de entrada/validación de datos, interpretación de resultados y gestión de errores orientadas al periodo de adaptación.]
+* **Documentación del Diseño del Sistema:** El documento de arquitectura con su diagrama de componentes, el modelo de datos de SQLite, el contrato JSON de intenciones de la IA, la batería de 40 frases con lo que dio cada una y el acta de las pruebas de aceptación.
+* **Documentación de Operaciones del Sistema:** Una guía para desplegar el sistema con Docker Compose y entrar por Tailscale, que explica también cómo hacer las copias de seguridad de la base de datos y la configuración, qué hacer cuando hay que volver a autorizar la cuenta de Google y dónde mirar los registros si algo falla.
+* **Documentación de Usuarios:** Una guía rápida para el usuario que explica cómo escribirle al bot, cómo leer las confirmaciones, qué hacer cuando contesta que no ha entendido algo y cómo consultar la agenda desde el panel web.
 
 ==== Apoyo al Cliente y Plan de Mantenimiento
-* **Soporte post-implantación (Estabilización / Help Desk):** [Equipo asignado, canales de atención y duración del periodo de garantía/estabilización.]
+* **Soporte post-implantación (Estabilización / Help Desk):** Durante el primer mes después del cierre, hasta el 02/04/2027, el Arquitecto se encarga de atender cualquier problema que el usuario le cuente por Telegram o abra como issue en el repositorio, con el compromiso de contestar en menos de 48 horas.
 * **Plan de Mantenimiento:**
-  * *Mantenimiento del Sistema / HW / Comunicaciones:* [Tareas de tuning, actualizaciones y monitorización.]
-  * *Mantenimiento Correctivo:* [Flujo de resolución de defectos en producción y SLAs.]
-  * *Mantenimiento Adaptativo y Evolutivo (Perfectivo):* [Bolsa de horas o procedimiento para futuras mejoras fuera del alcance cerrado.]
+** *Mantenimiento del Sistema / HW / Comunicaciones:* Cada mes se actualizan las imágenes de Docker, se revisa que el servidor esté bien y se mira cuánto se ha gastado en la API de IA, y cada semana se hace una copia de la base de datos.
+** *Mantenimiento Correctivo:* Si aparece algún fallo en producción se abre un issue, se arregla en una rama aparte y se despliega cuando otro miembro lo ha revisado, empezando siempre por lo que impida crear eventos o tareas.
+** *Mantenimiento Adaptativo y Evolutivo (Perfectivo):* Lo que quede fuera del alcance cerrado, como poder editar o cancelar tareas, se tratará como una petición nueva con su propia valoración, y para todo esto el Mandato ya contaba con unos 375,00 € al año que cubren 20 horas de soporte, la luz del servidor y el uso diario de la API.
 
 === 2. Etapa 2: Evaluación del Proyecto y Gestión del Conocimiento
 ==== Balance Final (Objetivos, Alcance, Tiempo y Coste)
 [cols="2,2,2,2", options="header"]
 |===
 | Dimensión | Planificado (Línea Base) | Resultado Real | Cumplimiento
-| Alcance | [100% requisitos RFP] | [100% entregados] | Cumplido
-| Plazo | [X meses (Fecha fin)] | [Fecha real entrega] | Cumplido
-| Coste | [XX.XXX €] | [XX.XXX €] | Cumplido
-| Calidad | [SLAs y criterios UAT] | [Validado por cliente] | Cumplido
+| Alcance | Requisitos RF-01 a RF-08 de la RFP | Los 8 requisitos entregados, más la RFC-01 que se aprobó por el camino | Cumplido
+| Plazo | 12 semanas, con H4 el 02/03/2027 | H3 el 16/02/2027 y H4 el 02/03/2027, sin ningún hito retrasado | Cumplido
+| Coste | 4.119,50 € y 240 h | 3.652,00 € y 234 h, de los que 3.510,00 € son de personal, 120,00 € de infraestructura y 22,00 € de API, sin tocar la contingencia | Cumplido
+| Calidad | Menos de 15 s por registro, más del 90 % de acierto, ningún duplicado y ningún acceso no autorizado | 9 s de media, 92,5 % de acierto, ningún duplicado, ningún puerto expuesto y ningún acceso no autorizado, todo validado por el cliente | Cumplido
 |===
 
 ==== Evaluación de la Actuación del Equipo y Lecciones Aprendidas
-* **Valoración del equipo:** [Desempeño por roles, colaboración y áreas de mejora.]
+* **Valoración del equipo:** Cada uno ha hecho lo que le tocaba según la planificación, con Kevin llevando el control del proyecto en OpenProject junto con la arquitectura, la persistencia y el despliegue, Mauricio sacando adelante el núcleo del bot, la IA, la integración con Google y el panel web, además de la RFC-01 sin que se moviera ningún hito, y David haciendo de enlace con el usuario, validando cada entregable y llevando todas las pruebas. Revisar entre nosotros cada cambio antes de integrarlo ha funcionado muy bien, aunque Mauricio ha cargado con más trabajo que los demás en las fases 2 y 3 y en otro proyecto habría que repartirlo mejor.
 * **Lecciones aprendidas (Base de Datos de Conocimiento):**
-  * *Qué funcionó bien (Asegurar éxitos):* [Ej. Uso de prototipos tempranos redujo la resistencia al cambio.]
-  * *Qué debe evitarse en futuros proyectos:* [Ej. Dependencia crítica de un único interlocutor en el área de sistemas.]
+** *Qué funcionó bien (Asegurar éxitos):* Turnarnos las vacaciones de Navidad evitó que se parara la fase 2, que era la más ajustada, enseñar el prototipo al usuario en H2 hizo que su única petición llegara a tiempo de pagarse con la reserva y tener la batería de frases lista antes de la fase 3 nos dejó afinar la IA sin gastar la holgura.
+** *Qué debe evitarse en futuros proyectos:* Dejar la aplicación de Google en modo de prueba, porque por eso caducó el token justo al empezar las pruebas (ISS-01), y que las tres tareas seguidas del camino crítico recaigan en la misma persona, ya que esta vez salió bien pero si esa persona se hubiera retrasado no habría habido margen.
 
 === 3. Etapa 3: Plan de Seguimiento Post-Implantación (3-6 meses)
-[Indicadores para evaluar el éxito real del proyecto tras su puesta en marcha:]
+Para saber si el proyecto ha servido de verdad, a los 3 y a los 6 meses del cierre se mirarán estos indicadores.
 
-* **Resultados de Negocio:** [Medición de ahorros de costes tangibles, incremento de ingresos, ROI/VAN real vs. estimado e intangibles.]
-* **Resultados Operativos:** [Mejoras en eficacia y eficiencia de los procesos departamentales.]
+* **Resultados de Negocio:** Medir cuánto se tarda realmente en registrar algo comparado con los 50 segundos que costaba a mano, para ver si se confirman los 35 segundos de ahorro por operación y los 87,50 € al año que estimaba el Mandato, y ponerlo al lado de lo que cueste de verdad mantenerlo.
+* **Resultados Operativos:** Cuántos eventos y tareas se crean ya desde el bot, cuántos se siguen haciendo a mano y cuántas veces el bot contesta que no ha entendido la petición.
 * **Resultados de Aceptación (Gestión del Cambio):**
-  * *Indicadores objetivos:* [% de usuarios activos, % de procesos tramitados por el nuevo sistema.]
-  * *Indicadores subjetivos:* [Encuestas de satisfacción y preferencia respecto al sistema anterior.]
-* **Resultados Técnicos:** [Tiempos de respuesta bajo carga real, estabilidad y escalabilidad.]
+** *Indicadores objetivos:* Qué parte de los eventos y tareas se registran con el asistente, con la idea de pasar del 80 %, y cuántas veces a la semana se consulta el panel web.
+** *Indicadores subjetivos:* Una encuesta corta al usuario para saber si está contento y si prefiere el asistente a como se organizaba antes.
+* **Resultados Técnicos:** Lo que tarda el bot en responder, si el servidor ha estado siempre disponible, cuántas veces ha fallado la autorización con Google y cuánto se gasta al mes en la API de IA.
 
 ---
 
 == Parte II: Protocolo de Cierre Abrupto (Análisis del Escenario Fallido)
-[Este apartado documenta cómo se ejecutaría la detención controlada del proyecto en caso de aprobarse la Opción B del Informe de Seguimiento Fallido:]
+Aquí se cuenta cómo se paró el proyecto de forma ordenada en el escenario de desviación crítica, una vez que el Comité de Dirección aprobó el 18/02/2027 la Opción B que proponía el Informe de Seguimiento Fallido.
 
 === 1. Causas Justificativas de la Cancelación
-* [Desviación inasumible de coste (+48%) y plazo.]
-* [Pérdida de alineamiento estratégico / cambio de prioridades del patrocinador.]
+* Al llegar a la fecha de H3 el coste iba un 43,6 % por encima de lo previsto y ya se había gastado 318,50 € más de todo el presupuesto aprobado, con una previsión final de unos 5.400 € y 25 días de retraso acumulados en H3 y H4.
+* La IA se había quedado en un 78 % de acierto frente al 90 % exigido (ISS-03), lo que bloqueaba las pruebas de aceptación, y seguir suponía rehacer parte del trabajo sin la seguridad de llegar al objetivo.
+* No tenía sentido gastar unos 1.300 € más en un sistema para una sola persona que, según el Mandato, ahorra unos 87,50 € al año, sobre todo cuando el bot entregado en H2 ya cubría casi todo lo que el usuario necesitaba.
+* La RFC-02 había sacado el proyecto del alcance que fijaba el Mandato y chocaba con el requisito de seguridad RF-08.
 
 === 2. Ejecución del Plan de Salida
-* **Designación del Champion de salida:** [Responsable con autoridad para gestionar la cancelación y mitigar resistencias políticas.]
-* **Desmovilización ordenada de recursos:** [Reasignación del equipo técnico y cierre de contratos con terceros.]
-* **Inventario de activos recuperables:** [Código, análisis o licencias reutilizables en otros proyectos de la organización.]
-* **Lecciones aprendidas del fracaso:** [Análisis sin culpabilizar (poniendo los hechos sobre la mesa) para mejorar la estimación y el control en futuros proyectos.]
+* **Designación del Champion de salida:** La salida la dirige Kevin como Jefe de Proyecto, con el respaldo del Patrocinador que aprobó la decisión en el Comité, y es él quien le explica al usuario, a través del Director Funcional, qué parte del sistema se queda y por qué se para lo demás.
+* **Desmovilización ordenada de recursos:** Entre el 19/02 y el 26/02/2027 el equipo deja funcionando en el servidor privado el bot que se entregó en H2, junto con la documentación para mantenerlo y una guía corta de uso, lo que lleva 12 horas más (8 de Kevin y 4 de David). La RFC-02 se retira, el panel web y las pruebas de la fase 3 se dejan como están y H3 y H4 se cancelan, y como no hay contratos con terceros que cerrar basta con bajar el límite de gasto de OpenAI a lo que consume el bot en el día a día. Al final el proyecto se queda en 298 horas y unos 4.630 €, unos 770 € menos de lo que habría costado seguir hasta el final.
+* **Inventario de activos recuperables:** Se aprovecha el bot de Telegram, que crea eventos y tareas y enseña la agenda del día, junto con la integración con Google Calendar y Google Tasks y la base de datos SQLite con su cola y el control de duplicados. También quedan la batería de 40 frases con sus resultados, que sirve para seguir mejorando la IA más adelante, el código del panel web por si se retoma y toda la documentación de análisis y arquitectura de H1.
+* **Lecciones aprendidas del fracaso:** Mirando lo que pasó sin buscar culpables, el mayor error fue probar la IA en la fase 2 solo con simulaciones y no con frases reales, porque el problema de acierto salió cuando ya era tarde y caro de arreglar. Tampoco debimos aprobar la RFC-02 con una estimación hecha deprisa y sin compararla con el Mandato, ni dejar la aplicación de Google en modo de prueba, que fue lo que provocó el ISS-02, y el retraso de H2 había que haberlo llevado al Comité en ese mismo momento en vez de esperar a quedarnos sin la holgura de la fase 3.
